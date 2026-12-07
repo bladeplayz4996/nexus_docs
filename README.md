@@ -6,7 +6,7 @@ NEXUS is an independent multipurpose Discord bot and management dashboard design
 
 **Current public release: 6.0**
 
-[Open the NEXUS Dashboard](https://nexus-bot.fadehost.app) · [Release History](CHANGELOG.md) · [Terms of Service](terms.md) · [Privacy Policy](policy.md) · [Security Policy](security.md)
+[Open the NEXUS Dashboard](https://nexus-bot.fadehost.app) · [Terms of Service](terms.md) · [Privacy Policy](policy.md) · [Security Policy](security.md) · 
 
 ## What makes NEXUS different?
 
@@ -80,8 +80,10 @@ NEXUS is independent of Discord and is not affiliated with, sponsored by or endo
 
 ## Documentation
 
-- [Changelog](CHANGELOG.md) — public release history.
-- [Terms of Service](TERMS_OF_SERVICE.md) 
+- [Changelog](CHANGELOG.md) — public release history.  
+- [Commands](COMMANDS.md)  
+- [Variables](VARIABLES.md)  
+- [Features](FEATURES.md)
 - [Privacy Policy](PRIVACY_POLICY.md)
 - [Security Policy](SECURITY.md).
 
