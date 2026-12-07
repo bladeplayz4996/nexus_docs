@@ -51,7 +51,7 @@ Where legally required, the operator must identify the applicable lawful basis f
 
 - **Discord:** information is exchanged through its API, gateway and messages. Posts, roles, moderation actions, attachments and rankings may be visible according to channel permissions and feature settings.
 - **Authorized server staff:** permitted owners, administrators and moderators can access applicable configurations, cases, ticket information, logs and analytics. Staff must restrict sensitive information to authorized recipients.
-- **Infrastructure:** the hosting, database, backup and monitoring providers selected by the operator may process information as needed to operate NEXUS. MongoDB is used for application data; it may be Atlas or a self-managed instance. [CONFIRM ACTUAL PROVIDERS AND PRIVACY LINKS.]
+- **Infrastructure:** the hosting, database, backup and monitoring providers selected by the operator may process information as needed to operate NEXUS. MongoDB is used for application data; it may be Atlas or a self-managed instance.
 - **User-requested utilities:** when used, weather, dictionary, translation, GitHub and Steam lookups send the submitted query to Open-Meteo, Dictionary API, MyMemory, GitHub or Steam, respectively. Optional entertainment providers include JokeAPI, Open Trivia DB, meme-api, Dog CEO, CATAAS, RandomFox, Some Random API and iNaturalist; these retrieve public content using category/species or other necessary public query information. Local fallback content is available for supported entertainment features. NEXUS may fetch Discord avatar images to render cards; enabled image or webhook delivery can transmit relevant message payloads to configured Discord destinations. Avoid personal or confidential lookup inputs.
 - **Feed subscriptions:** configured notifications can query YouTube, Twitch, Reddit and approved RSS hosts using selected public feed or creator information. Discord or the browser may load external images.
 - **Other permitted disclosures:** when required by law or expressly directed by a user under circumstances allowed by Discord and applicable law.
@@ -71,7 +71,7 @@ Logging out removes the application session and expires its cookie. You can inde
 
 ## 6. Storage and retention
 
-NEXUS uses MongoDB. Storage and backup locations depend on the selected deployment. [CONFIRM ACTUAL STORAGE REGIONS, BACKUP RETENTION AND ANY CROSS-BORDER TRANSFER SAFEGUARDS.]
+NEXUS uses MongoDB. Storage and backup locations depend on the selected deployment.
 
 | Data | Implemented retention |
 | --- | --- |
@@ -100,7 +100,7 @@ NEXUS currently provides these server-specific commands:
 - **/privacy export** — privately provides a limited JSON summary of current profile, wallet/bank, XP, optional records, social data, activity and limited heat/invite history. It is not a full export of every collection; some results are capped.
 - **/privacy delete** — removes optional birthday, AFK and robbery preferences, bookmarks, activity metrics, voice analytics ticks and social preferences; ends active or pending community bonds rather than erasing every relationship-history record. It does not automatically erase all case, ledger, audit, score, ticket, relationship-history, heat, invite, tag entitlement, backup or server-level records.
 
-For broader requests to access, correct, delete, restrict, object to processing or obtain a portable copy of personal information, contact **[PUBLIC PRIVACY EMAIL OR PRIVATE SUPPORT REQUEST URL]**. You may withdraw consent where processing relies on it and may have rights to lodge a complaint with a relevant data protection authority.
+For broader requests to access, correct, delete, restrict, object to processing or obtain a portable copy of personal information, contact **ntgyt4996@gmail.com**. You may withdraw consent where processing relies on it and may have rights to lodge a complaint with a relevant data protection authority.
 
 Identify your Discord account and relevant server(s), and state your request. We may verify your identity proportionately but will not ask for passwords or tokens. We will address eligible requests promptly and within applicable legal time limits. A limitation in the self-service command is not a refusal of a valid deletion request.
 
@@ -112,7 +112,7 @@ The application implements random hashed session IDs, browser-bound single-use O
 
 Production operators must confirm encrypted transport, encrypted storage and backups, restricted database access and incident procedures. These deployment controls cannot be verified from the source alone. No system is completely secure.
 
-For security reports and safeguarding procedures, see the [Security Policy](SECURITY.md). We will investigate suspected or confirmed unauthorized access to Discord API data and notify Discord and affected users as required by its Developer Terms and applicable law, and notify authorities where required.
+For security reports and safeguarding procedures, see the [Security Policy](security.md). We will investigate suspected or confirmed unauthorized access to Discord API data and notify Discord and affected users as required by its Developer Terms and applicable law, and notify authorities where required.
 
 ## 9. Children
 
@@ -122,14 +122,12 @@ NEXUS is intended for users who satisfy Discord's minimum age requirements and a
 
 We will revise this Policy if data practices, features or legal obligations change, and communicate material changes where required.
 
-Privacy contact: **[PUBLIC PRIVACY EMAIL OR PRIVATE SUPPORT REQUEST URL]**.
+Privacy contact: **ntgyt4996@gmail.com**.
 
 ### Related policies
 
-- [NEXUS Terms of Service](TERMS_OF_SERVICE.md)
-- [NEXUS Security Policy](SECURITY.md)
+- [NEXUS Terms of Service](terms.md)
+- [NEXUS Security Policy](security.md)
 - [Discord Privacy Policy](https://discord.com/privacy)
 - [Discord Developer Terms](https://support-dev.discord.com/hc/en-us/articles/8562894815383-Discord-Developer-Terms-of-Service)
 - [Discord Developer Policy](https://support-dev.discord.com/hc/en-us/articles/8563934450327-Discord-Developer-Policy)
-
-<!-- OPERATOR: Replace identity, contact, date, provider and storage fields, document actual lawful bases, verify applicable jurisdiction-specific requirements and confirm actual production practices. Ensure encryption at rest and a comprehensive manual data-deletion procedure before publication. Do not present the existing partial privacy command as complete erasure. -->
