@@ -1,10 +1,10 @@
 # NEXUS — Privacy Policy
 
 **Policy revision:** 6.0  
-**Effective date:** 07-12-2026
-**Operator:** FOURFOLD
-**Privacy requests:** ntgyt4996@gmail.com 
-**Website:** https://nexus-bot.fadehost.app
+**Effective date:** 07-12-2026  
+**Operator:** FOURFOLD  
+**Privacy requests:** ntgyt4996@gmail.com  
+**Website:** https://nexus-bot.fadehost.app  
 
 ## 1. Scope
 
