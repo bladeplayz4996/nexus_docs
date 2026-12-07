@@ -4,7 +4,7 @@
 
 NEXUS is an independent multipurpose Discord bot and management dashboard designed for communities that want powerful moderation, reliable automation, engaging member experiences and deep customization from a single service.
 
-**Current public release: 6.0**
+**Current public release: 7.0**
 
 [Open the NEXUS Dashboard](https://nexus-bot.fadehost.app) · [Terms of Service](terms.md) · [Privacy Policy](policy.md) · [Security Policy](security.md) 
 
@@ -26,7 +26,7 @@ NEXUS is an independent multipurpose Discord bot and management dashboard design
 | Membership | Welcome, leave, boost and ban messages, DMs where possible, image cards, autoroles, server tag rewards and invite tracking. |
 | Roles | Emoji, button and dropdown panels, multiple selection modes, prerequisites, exclusions, temporary roles and safe role entitlements. |
 | Leveling | Text and voice XP, configurable multipliers, role rewards, prestige, image rank cards and all-time, weekly and monthly leaderboards. |
-| Economy | Nexus Coins, wallet/bank, rewards, professions, crafting, inventory, shop, trades, pets, quests and auctions. No cash value or cash redemption. |
+| Economy | Nexus Coins, wallet/bank, work, daily/weekly/monthly rewards, activity coins, category-based shop, original-price refunds, Fish Coins, fishing upgrades, Pet Coins, pet hunting, and unified loot boxes. No cash value or cash redemption. |
 | Entertainment | Jokes, memes, compliments, friendly roasts, riddles, trivia, animals, social interactions and interactive games. |
 | Games | Tic-Tac-Toe challenges, Connect Four, Rock Paper Scissors, Hangman, memory, 2048, Snake, Battleship, typing and other puzzles. |
 | Support | Configurable ticket panels, forms, staff assignment, participant controls, closing, transcripts, ratings and inactivity management. |
@@ -84,9 +84,11 @@ NEXUS is independent of Discord and is not affiliated with, sponsored by or endo
 - [Commands](COMMANDS.md)  
 - [Variables](VARIABLES.md)  
 - [Features](FEATURES.md)
-- [Privacy Policy](PRIVACY_POLICY.md)
-- [Security Policy](SECURITY.md).
 
 ---
 
 **NEXUS — built for communities, designed to grow with them.**
+
+## Gameplay in 7.0
+
+Read [GAMEPLAY.md](GAMEPLAY.md) for fishing, pets, shop types, currency boundaries, migration behavior and customization. See [COMMANDS.md](COMMANDS.md) for the current command manifest.
