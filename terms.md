@@ -1,10 +1,10 @@
 # NEXUS — Terms of Service
 
 **Policy revision:** 6.0  
-**Effective date:** 07-12-2026
-**Operator:** FOURFOLD
-**Contact:** ntgyt4996@gmail.com
-**Website:** https://nexus-bot.fadehost.app 
+**Effective date:** 07-12-2026  
+**Operator:** FOURFOLD  
+**Contact:** ntgyt4996@gmail.com  
+**Website:** https://nexus-bot.fadehost.app   
 
 ## 1. About these Terms
 
@@ -45,7 +45,7 @@ You must not use NEXUS to:
 - Use Discord data for unrelated user profiling, inappropriate eligibility decisions or discrimination.
 - Compromise NEXUS, Discord, other servers, accounts or infrastructure.
 
-Good-faith vulnerability reporting is welcome. Follow the [Security Policy](SECURITY.md) and test only systems for which you have permission.
+Good-faith vulnerability reporting is welcome. Follow the [Security Policy](security.md) and test only systems for which you have permission.
 
 ## 5. Server administration and moderation
 
@@ -71,7 +71,7 @@ NEXUS branding and software remain subject to applicable ownership and licensing
 
 ## 8. Privacy
 
-The [Privacy Policy](PRIVACY_POLICY.md) explains what NEXUS processes, why, how long information is retained, its possible recipients and how to request access, correction or deletion. Discord's privacy practices are governed by its own Privacy Policy.
+The [Privacy Policy](policy.md) explains what NEXUS processes, why, how long information is retained, its possible recipients and how to request access, correction or deletion. Discord's privacy practices are governed by its own Privacy Policy.
 
 ## 9. Availability and third-party services
 
@@ -93,15 +93,13 @@ Nothing in these Terms excludes liability or consumer rights that cannot lawfull
 
 We may update these Terms as the Service changes. The published version and effective date will remain available, with material changes communicated where required. Please review the current terms before continuing to use the Service.
 
-Support, complaints and questions: **[PUBLIC SUPPORT EMAIL OR SUPPORT SERVER URL]**.
+Support, complaints and questions: **ntgyt4996@gmail.com**.
 
 ### Related policies
 
-- [NEXUS Privacy Policy](PRIVACY_POLICY.md)
-- [NEXUS Security Policy](SECURITY.md)
+- [NEXUS Privacy Policy](policy.md)
+- [NEXUS Security Policy](security.md)
 - [Discord Terms of Service](https://discord.com/terms)
 - [Discord Community Guidelines](https://discord.com/guidelines)
 - [Discord Developer Terms](https://support-dev.discord.com/hc/en-us/articles/8562894815383-Discord-Developer-Terms-of-Service)
 - [Discord Developer Policy](https://support-dev.discord.com/hc/en-us/articles/8563934450327-Discord-Developer-Policy)
-
-<!-- OPERATOR: Fill in identity, contact and effective date, confirm the website, review applicable law and actual deployment practices, then remove the draft status. Publish this file and related policies at permanent public URLs. -->
