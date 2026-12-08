@@ -4,13 +4,13 @@
 
 NEXUS is an independent multipurpose Discord bot and management dashboard designed for communities that want powerful moderation, reliable automation, engaging member experiences and deep customization from a single service.
 
-**Current public release: 7.0**
+**Current public release: 8.2**
 
 [Open the NEXUS Dashboard](https://nexus-bot.fadehost.app) · [Terms of Service](terms.md) · [Privacy Policy](policy.md) · [Security Policy](security.md) 
 
 ## What makes NEXUS different?
 
-- **Unified management:** configure compatible features from one dashboard using actual Discord roles, channels and emojis.
+- **Unified management:** configure compatible features from one dashboard using actual Discord roles, channels, emojis and searchable member selectors.
 - **Deep customization:** independent panels, reusable message templates, image library, dynamic variables, rich embeds and advanced component-based layouts.
 - **Community-first design:** keep useful command responses visible to the community while preserving privacy for sensitive actions.
 - **Persistent progress:** server configurations, ranks, economy balances, scheduled work and other supported records are stored in MongoDB.
@@ -26,8 +26,8 @@ NEXUS is an independent multipurpose Discord bot and management dashboard design
 | Membership | Welcome, leave, boost and ban messages, DMs where possible, image cards, autoroles, server tag rewards and invite tracking. |
 | Roles | Emoji, button and dropdown panels, multiple selection modes, prerequisites, exclusions, temporary roles and safe role entitlements. |
 | Leveling | Text and voice XP, configurable multipliers, role rewards, prestige, image rank cards and all-time, weekly and monthly leaderboards. |
-| Economy | Nexus Coins, wallet/bank, work, daily/weekly/monthly rewards, activity coins, category-based shop, original-price refunds, Fish Coins, fishing upgrades, Pet Coins, pet hunting, and unified loot boxes. No cash value or cash redemption. |
-| Entertainment | Jokes, memes, compliments, friendly roasts, riddles, trivia, animals, social interactions and interactive games. |
+| Economy | Nexus Coins, wallet/bank, work, daily/weekly/monthly rewards, activity coins, category-based shop, original-price refunds, Pet Coins, companion rooms, feeding, play, training, sitters, and unified loot boxes. No cash value or cash redemption. |
+| Entertainment | Jokes, categorized memes, original illustrated cards, compliments, friendly roasts, riddles, trivia, animal pictures, social GIF reactions, searches and interactive games. |
 | Games | Tic-Tac-Toe challenges, Connect Four, Rock Paper Scissors, Hangman, memory, 2048, Snake, Battleship, typing and other puzzles. |
 | Support | Configurable ticket panels, forms, staff assignment, participant controls, closing, transcripts, ratings and inactivity management. |
 | Automation | Command triggers, custom responses, event actions, delayed actions, immediate and recurring announcements, bot or webhook delivery. |
@@ -46,7 +46,7 @@ NEXUS distinguishes ordinary administrators, delegated staff and actual server o
 
 ## Using NEXUS in Discord
 
-Use `/help` to explore the categorized command directory. It includes 99 top-level slash commands in the current implementation, subject to server settings and permissions.
+Use `/help` to explore the categorized command directory. It includes 100 top-level slash commands in the current implementation, subject to server settings and permissions.
 
 | Command | Purpose |
 | --- | --- |
@@ -56,10 +56,10 @@ Use `/help` to explore the categorized command directory. It includes 99 top-lev
 | `/trivia` | Play interactive multiple-choice trivia. |
 | `/hangman` | Start a word-guessing game. |
 | `/joke` | Receive a randomized joke from a selected category. |
-| `/purge` | Clean up messages with optional member/count filters. |
-| `/purgetype` | Filter message cleanup by bot/webhook or human author. |
-| `/trigger` | Execute a configured server-specific command trigger. |
-| `/servertag` | Refresh an eligible server tag reward. |
+| `/purne user` | Clean up messages with optional member/count filters. |
+| `/purne type` | Filter message cleanup by bot/webhook or human author. |
+| `/trigger custom` | Execute a configured server-specific command trigger. |
+| `/info server-tag` | Refresh an eligible server tag reward. |
 | `/privacy preferences` | Learn about selected stored data and optional controls. |
 
 For complete syntax and command permissions, consult the project's command reference or the in-Discord help directory.
@@ -87,8 +87,21 @@ NEXUS is independent of Discord and is not affiliated with, sponsored by or endo
 
 ---
 
+
 **NEXUS — built for communities, designed to grow with them.**
 
-## Gameplay in 7.0
+## Gameplay in 8.0
 
-Read [GAMEPLAY.md](GAMEPLAY.md) for fishing, pets, shop types, currency boundaries, migration behavior and customization. See [COMMANDS.md](COMMANDS.md) for the current command manifest.
+Read [GAMEPLAY](GAMEPLAY.md) for pets, shop types, currency boundaries, migration behavior and customization. See [Commands](COMMANDS.md) here.
+
+## Version 8.0
+
+100 slash command roots, grouped invocations and two context menus. All NEXUS settings are available without premium gating. Discord permission, role hierarchy, API and safety limits still apply. Fishing and hunting are retired; their MongoDB records remain intact.
+
+### 8.1 profile enhancement
+
+Optional experimental Discord display name styling: font, effect, gradient and color controls in Custom Profile. Existing profile options and server permissions remain intact.
+
+### 8.2 name-style catalog
+
+All twelve current font choices and eight effects, original interactive preview tiles, and one/two custom colors depending on the effect. Discord support remains experimental; no live bot credentials were used.
