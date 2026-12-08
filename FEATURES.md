@@ -1,6 +1,6 @@
-# NEXUS 6.0 — implemented features
+# NEXUS 8.2 — implemented features
 
-This is a cumulative upgrade of the original MongoDB project, preserving command names and existing settings. The dashboard registry, API validation and runtime share configuration. The following describes actual delivered scope, not blanket acceptance of the full original specification.
+This is a cumulative upgrade of the original MongoDB project, preserving unrelated commands and existing settings. The dashboard registry, API validation and runtime share configuration. The following describes actual delivered scope, not blanket acceptance of the full original specification.
 
 | Domain | Delivered behavior |
 |---|---|
@@ -9,7 +9,7 @@ This is a cumulative upgrade of the original MongoDB project, preserving command
 | Welcome | Join/leave/DM/boost/ban messages and embeds, avatar-aware welcome PNG templates, title/subtitle/font/color/layout, bot/human/delayed roles, optional math verification. |
 | Roles | Persistent/temporary and reaction roles, multi-role button/select panels, prerequisites, blacklists, exclusive selection and limits, multiple XP rewards and safe-role validation. |
 | Leveling | Text/voice XP, bonuses, exclusions/ranges/cooldowns, admin adjustments, UTC weekly/monthly scores, original rank card, role tiers, stack/non-stack and prestige. |
-| Economy | Virtual wallet/bank, atomic transfers, daily/weekly/monthly/work/fish/mine/hunt, shop/stock/inventory, consent item swaps, admin adjustment, ledger, professions, atomic recipes, pet care, one-per-day quests and item auctions with bid escrow, outbid credits and idempotent settlement. |
+| Economy | Nexus wallet/bank, atomic transfers, daily/weekly/monthly/work, chat and voice rewards, streaks, category-based shops, purchase/refund history and safely attributed role delivery. Companions with Pet Coins, food, play, rooms, sitters, training and unified loot boxes. Archived fishing and hunting records are retained but no longer playable. Legacy auctions can only settle outstanding escrow. |
 | Social | Curated jokes/riddles/facts/friendly actions, reputation, birthdays, opt-in social permissions and mutual virtual bonds. |
 | Games | Original tic-tac-toe, Connect Four, RPS and puzzles; hangman, scramble, number/math/trivia, higher/lower, memory, typing speed and daily puzzle; 2048, turn-based Snake, solo Battleship and timed reaction challenge. Persistent records and scores, timeouts and limits. Trivia has 40 curated questions, shuffled A–D buttons, explanations and replay. Word Guess, RPS and Truth or Dare have interactive rounds; arcade and puzzle updates use status-rich embeds and revision-safe score transactions. |
 | Tickets | Original basic ticket workflow plus configurable multiple ticket panels/categories, buttons/select, custom question modal, staff roles, limits, claim/priority/participants, latest 100-message transcript, close/reopen, customer rating, inactivity closure and queue. |
@@ -18,7 +18,7 @@ This is a cumulative upgrade of the original MongoDB project, preserving command
 | External utilities | Optional live public dictionary, weather, Steam, GitHub and translation calls; local timezone utility. Provider errors return honest failures rather than invented data. |
 | Logs | Cases/audits, event filters and per-event log destinations, metadata retention and searchable dashboard records; configurable evidence retention. |
 | Dashboard | OAuth2, authorized guild selection, live searchable channel/role/emoji resources, role colors/types, multi-select, refresh and missing-resource indicators, theme, embed/message preview, versioned save/reset, central template/image library and real data tables. |
-| Commands | 95 top-level slash commands, 166 slash invocations, 2 context menus, help autocomplete, nested command restriction/cooldown configuration, three opt-in text commands. |
+| Commands | 100 top-level slash commands, 2 context menus, help autocomplete, nested command restriction/cooldown configuration, opt-in text commands including supported pet actions. |
 | Presence | Owner-only persistent rotating activity/status, original SVG and PNG avatar/banner/emblem/card assets. Portal-only profile configuration documented. |
 | Deployment | Root npm build/start, production UI/REST/gateway/worker integrated, MongoDB replica set, dependency lock, health/readiness and hosting examples. |
 
@@ -86,7 +86,7 @@ For member and invite tracking enable Server Members Intent in the Discord Devel
 - Server directory sorts manageable installed servers first and then installable servers, followed by restricted servers. Dashboard administration uses current owner/Administrator permissions, manager access and explicit owner-managed staff grants; installation can also be granted by Manage Server. If the gateway is unavailable, installation state is not asserted. Discord validates install permissions when using the invite.
 - Server custom profile supports independent keep/custom/reset for nickname, guild avatar, guild banner and About Me. Select and upload static images through the existing private guild image library; avatar is cropped to 512×512, banner 960×340. Changes are saved to MongoDB using existing config revisions and operation queue, and applied via Discord's official current-guild-member edit endpoint. The status reflects the worker result, not just the saved draft. Live preview reloads the actual avatar, banner and nickname; draft bio display does not claim to read a live bio.
 - Existing nickname-only profiles are mapped to the custom nickname action. New profiles default to keeping all current fields. New fields never silently remove a previously configured avatar/banner.
-- Nitro cosmetics such as purchased decorations, profile effects and profile theme colors are not available through the official bot edit endpoint. No Nitro subscription is needed for supported bot fields. No unsupported cosmetic controls or self-bot calls.
+- Nitro cosmetics such as purchased decorations, profile effects and profile theme colors are not available through the official bot edit endpoint. No Nitro subscription is needed for supported bot fields. Name styling is an optional experimental bot REST feature (see below); no self-bot calls.
 - Variable suggestions appear on message content, embed titles/descriptions/fields/author/footer/URL/button text, selected templated names and card titles, and rotating presence. Variables come from the actual runtime catalog; event context determines whether a value is populated.
 
 Official profile API reference: [Discord Modify Current Member](https://discord.com/developers/docs/resources/guild#modify-current-member) and [discord.js GuildMemberEditMeOptions](https://discord.js.org/docs/packages/discord.js/14.26.2/GuildMemberEditMeOptions%3AInterface). Discord personal-account Nitro cosmetics are described in [Discord Custom Profiles](https://support.discord.com/hc/en-us/articles/4403147417623-Custom-Profiles); these are not exposed by the bot profile endpoint.
@@ -108,3 +108,19 @@ Official profile API reference: [Discord Modify Current Member](https://discord.
 - Server tag eligibility from real Discord identity with persisted role entitlements, safe role validation and member-triggered refresh.
 - Server-local command triggers with role/channel checks, persisted cooldowns and reusable messages.
 - Categorized help directory, user-filtered purge, bot/human filtered purge, actor-aware footer, custom event and legacy log templates.
+
+## 8.0 gameplay and logging
+
+See [GAMEPLAY.md](GAMEPLAY.md) for exact code-managed mechanics, reward defaults, shop behavior, logging delivery and migration information.
+
+### Reference-based logging refinements
+
+Fine-grained server property, webhook and integration events, detailed channel snapshots and member cards, actor footer avatars, chronological old/new values, optional asset thumbnails, private message evidence overflow attachments, and shared previews/test delivery. The shared configurable-record listing is no longer restricted to the latest 100 records.
+
+## 8.1 display name styling
+
+Custom Profile supports optional fonts, six name effects and one/two colors with approximate preview. This uses community-documented name-style fields on the bot’s own guild-member endpoint. They are not part of the guaranteed public Discord bot API; a rejected or unconfirmed result is surfaced as deployment failure. No Nitro subscription or NEXUS paywall is used.
+
+### 8.2 name-style catalog
+
+All twelve current font choices and eight effects, original interactive preview tiles, and one/two custom colors depending on the effect. Discord support remains experimental; no live bot credentials were used.

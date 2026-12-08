@@ -1,6 +1,6 @@
 # Template variables
 
-Every variable is replaced as literal text, with no code execution. Unknown and unavailable context resolves to empty text. The default renderer disables pings. Embed URL fields require a valid HTTP(S) URL after substitution. The builder inserts supported names, but not all variables are populated in every event. Presence has a separate, two-variable owner-only renderer.
+Every variable is replaced as literal text, with no code execution. Unknown and unavailable context resolves to empty text. The default renderer disables unsolicited pings; an explicit `{user.mention}` in visible template text allows only that context user. Embed URL fields require a valid HTTP(S) URL after substitution. The builder inserts supported names, but not all variables are populated in every event. Presence has a separate, two-variable owner-only renderer.
 
 | Variable | Description / availability |
 |---|---|
@@ -9,13 +9,15 @@ Every variable is replaced as literal text, with no code execution. Unknown and 
 | `{user.created_at}` | Account creation ISO datetime |
 | `{server.icon}` | Guild icon URL |
 | `{server.member_count}` | Guild member count |
+| `{server.member_count.ordinal}` | Guild member count with English ordinal suffix (1st, 2nd, 3rd, 11th) |
+| `{server.member_count_ordinal}` | Alias of server.member_count.ordinal |
 | `{user_count}` | Sum of guild member counts (not distinct users) |
 | `{server_count}` | Connected guild count |
 | `{case_id}` | Case number if explicitly supplied |
 | `{balance}` | Balance if explicitly supplied by a caller |
 | `{date}` | UTC date |
 | `{time}` | UTC time |
-| `{user.mention}` | Discord mention (no ping by default) |
+| `{user.mention}` | Explicit user mention; permits only the current user to be notified. Classic embeds also get a visible message-content mention. |
 | `{user.username}` | Discord username |
 | `{user.tag}` | Context-specific user tag; populated only if handler supplies it |
 | `{user.id}` | Discord user snowflake |
@@ -30,6 +32,7 @@ Every variable is replaced as literal text, with no code execution. Unknown and 
 | `{member.count}` | Context-specific member count; populated only if handler supplies it |
 | `{server.onlineCount}` | Context-specific server onlineCount; populated only if handler supplies it |
 | `{server.boosts}` | Context-specific server boosts; populated only if handler supplies it |
+| `{server.tag}` | Context-specific server tag; populated only if handler supplies it |
 | `{channel.mention}` | Context-specific channel mention; populated only if handler supplies it |
 | `{channel.name}` | Context-specific channel name; populated only if handler supplies it |
 | `{vc.name}` | Context-specific vc name; populated only if handler supplies it |
@@ -89,6 +92,17 @@ Every variable is replaced as literal text, with no code execution. Unknown and 
 | `{event.title}` | Context-specific event title; populated only if handler supplies it |
 | `{event.description}` | Context-specific event description; populated only if handler supplies it |
 | `{event.time}` | Context-specific event time; populated only if handler supplies it |
+| `{event.type}` | Context-specific event type; populated only if handler supplies it |
+| `{event.reference}` | Context-specific event reference; populated only if handler supplies it |
+| `{event.channel}` | Context-specific event channel; populated only if handler supplies it |
+| `{event.details}` | Context-specific event details; populated only if handler supplies it |
+| `{actor.id}` | Context-specific actor id; populated only if handler supplies it |
+| `{actor.name}` | Context-specific actor name; populated only if handler supplies it |
+| `{actor.mention}` | Context-specific actor mention; populated only if handler supplies it |
+| `{actor.avatar}` | Context-specific actor avatar; populated only if handler supplies it |
+| `{target.id}` | Context-specific target id; populated only if handler supplies it |
+| `{target.name}` | Context-specific target name; populated only if handler supplies it |
+| `{target.avatar}` | Context-specific target avatar; populated only if handler supplies it |
 | `{birthday.user}` | Context-specific birthday user; populated only if handler supplies it |
 | `{game.winner}` | Context-specific game winner; populated only if handler supplies it |
 | `{stat.value}` | Context-specific stat value; populated only if handler supplies it |
@@ -100,24 +114,4 @@ Every variable is replaced as literal text, with no code execution. Unknown and 
 
 Example: Welcome {user.username} to {server.name}! Progress: {level} ({xp} XP).
 
-## v5.0.0 inline autocomplete
-In supported message, embed and template text fields, type an opening brace followed by a search term, for example {user or {server. The popup filters actual catalog variables and presents matching names. Click or use arrows and Enter/Tab; Escape dismisses. The inserted placeholder includes both braces and replaces only the token at your cursor, without exceeding the field's character limit. The presence editor offers server_count and user_count. The regular context and empty-value fallback rules still apply; a variable listed globally may not be populated in every event.
-
-## v5.1.0 log templates
-
-Custom message log routes can use `{message.content}` for the actual current/deleted content, and `{before.content}` and `{after.content}` for message edits. The variables display a hidden/unavailable indicator when disabled, publicly routed, or not cached. Each template variable is capped at 900 characters; use premium automatic embeds for longer before/after text. Log templates do not ping mentions.
-
-## v6.0 message and log variables
-
-| Variable | Context and meaning |
-|---|---|
-| `{server.tag}` | The member's active tag for the current server, if available. |
-| `{command.name}`, `{trigger}`, `{args}` | Trigger name and supplied arguments in Command Triggers. |
-| `{actor.id}`, `{actor.name}`, `{actor.mention}`, `{actor.avatar}` | Known event executor's Discord identity and avatar URL. Unknown actors are not guessed. |
-| `{target.id}`, `{target.name}`, `{target.mention}`, `{target.avatar}` | Member affected by the event, when available. |
-| `{event.type}`, `{event.reference}`, `{event.channel}` | Event identifier, optional reference and source channel. |
-| `{event.details}` | Contextual event details (bounded to 1,000 characters). |
-| `{event.title}`, `{event.description}`, `{event.time}` | Event heading, summary and timestamp. |
-| `{message.link}`, `{message.content}`, `{before.content}`, `{after.content}` | Message data when available; text is only exposed in explicitly opted-in private destinations. |
-
-Examples: footer text `Actor: {actor.name}`, footer icon URL `{actor.avatar}`, description `{event.description}\n{event.details}`. Missing URL variables omit optional icons; invalid templates fall back to the default log layout. Messages suppress mass mentions as before.
+Example: `Welcome {user.mention}! You are our {server.member_count.ordinal} member.` Mass mentions and raw IDs are never enabled automatically.

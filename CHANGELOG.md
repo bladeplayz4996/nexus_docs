@@ -1,10 +1,55 @@
 # NEXUS — Complete Release History
 
-**Current public release: 6.0**
+**Current public release: 8.2**
 
 From its original multipurpose bot foundation to a deeply customizable community management platform, NEXUS has grown through a series of major releases and focused improvements. This consolidated history uses a consistent major.minor public version scheme. Related historical patches are grouped into meaningful milestones; it describes delivered changes, not a roadmap.
 
 ---
+
+## 8.2 — Complete Name Style Catalog
+
+- Expanded experimental name styles to twelve current fonts and eight effects, with Prism and Gummy, and original responsive preview tiles. Guild requests retain the community-documented two-color maximum. No premium gating.
+
+## 8.1 — Display Name Styling
+
+- Added free, optional server-specific bot display name fonts, effects, colors and live draft preview. Experimental API fields are sent through the existing bot-authenticated guild profile route; success requires a matching response or readback. Keep leaves existing styles untouched; Reset requests removal.
+- Profile decorations, nameplates and full profile effects are separate features and remain unsupported. Existing avatar, banner, bio and nickname behavior is preserved.
+
+## 8.0 — Command, Community & Companion Upgrade
+
+- Reorganized dashboard navigation into messaging, commands, support, engagement, roles, moderation, feeds, economy, utilities and administration. Added member search from live Discord resources, category filtering and save status in the command manager.
+- Added grouped command paths for moderation, roles, notes, reasons, ignore rules, announcements, stats, AFK, birthdays, factions, giveaways, reminders, temporary voice, tickets, media searches, text, image/animal collections, emoji/sticker management, tags and triggers.
+- Refreshed help with category select, compact system embeds without repeated timestamps/footer, contextual reward and command cooldown descriptions, and interactive colour challenges.
+- Retired fishing and hunting commands, active gameplay services and fishing rewards. Preserved historical database records and old economy balances.
+- Redesigned pets: adoption, ownership, feeding, play, walk, rooms, daily care, training, sitters, Pet Coins, food inventory and loot boxes. Added durable replay receipts.
+- Added fictional vault/crime/beg/dig activities, reward streak view and administrator-enabled Nexus Coin games. Wallet accounting and transactions remain on MongoDB replica-set transaction boundaries. No real-money purchases, prizes or redemption.
+- Expanded animal species, optional social GIFs, image categories, media search, categorized memes, original fan-inspired cards, text transforms and xkcd. External content uses timeout, cached responses, filtering and local fallback where practical.
+- Preserved Anti-Nuke, Anti-Raid, Heat, owner-only security, logging, template variables, mention fix and existing Discord profile customization. Anti-Nuke now supports a detection window and additional trusted roles/users. Private moderator notes no longer broadcast their reasons through ordinary moderation notifications.
+- Registration retains useful legacy command capabilities via grouped invocations while respecting Discord's 100 root limit. Older command restrictions are checked where moved; see COMMANDS.md.
+- Fixed an invalid shop-specific filter on the slash command management page. Added migration marker without deleting old data.
+
+
+## 7.0 — Gameplay, Economy & Dashboard Overhaul
+
+- Replaced the old fishing mechanic with a timed, persisted fishing experience, fourteen species, six rarity tiers, separate Fish Coins, sale confirmations and three ten-level equipment upgrade paths.
+- Expanded pets with original local portraits, varieties, active companion selection, compatible food, hunger and energy, interactive hunting and four loot-box tiers.
+- Added Nexus Coin rewards for eligible chat and voice activity, daily and activity streaks, with independently configurable caps and exclusions.
+- Added shop categories, stock and availability controls, purchase limits, inventory, consumables, permanent perks, role delivery reservations and original-price refunds.
+- Removed the active adventure, crafting, recipe, profession, and standalone hunt systems. Preserved historical records. Outstanding auction escrow remains recoverable without creating new auctions.
+- Replaced the redundant /nexus command group with standalone groups and migrated existing restriction paths.
+- Expanded logging with economy events, global channel/delivery selection, per-event overrides and test delivery.
+- Refined original NEXUS audit cards using supplied screenshots as functional references: compact metadata, saved names/IDs and channel snapshot information, full before/after details, status colors, target thumbnails and verified moderator attribution.
+- Added individually routable server description/features/vanity/banner/icon changes, webhook create/update/delete/avatar, integration/application and member username events; existing broad routes remain compatible.
+- Removed the silent 100-record collection ceiling, explicit 100-shop/trigger record ceilings and 50-log-source cap; archived exhausted shop purchase lots so lifetime purchase count no longer blocks buying.
+- Retained Discord permission, privacy and payload constraints and intentional economy balancing. Oversize default audit evidence is delivered in a text attachment if the bot has Attach Files permission.
+- Removed repetitive card-level reset controls and improved light-theme colors.
+- Added safe MongoDB migration snapshots, gameplay tests, documentation and original gameplay balancing catalogs.
+
+### 7.0 — Mention and ordinal hotfix
+
+- Fixed explicit user mentions in message templates, including classical embeds and Components V2, without enabling mass mentions.
+- Added server member count with English ordinal suffixes (`{server.member_count.ordinal}`) and a compatible underscore alias.
+- Added regression tests for mention safety, welcome delivery, and ordinal suffix exceptions.
 
 ## 1.0 — The Foundation
 
@@ -202,6 +247,7 @@ From its original multipurpose bot foundation to a deeply customizable community
 - Added known responsible-member names and avatars to default log footers, with clear unknown-actor fallback.
 - Expanded customizable log templates and actor, event, target and message variables.
 - Preserved message-content privacy and owner-only security boundaries.
+- Fixed both generated installation links to request the same feature-based permissions and guild installation scope, including slash commands. Legacy basic-only invite defaults automatically upgrade.
 - Retained MongoDB-only persistence, existing server settings, progression and economy records.
 - Completed the release regression run: 91 automated tests passed, including local MongoDB integration, along with dashboard build and syntax checks. Live Discord and provider behavior still depends on permissions, available data and configured services.
 
