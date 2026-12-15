@@ -1,350 +1,360 @@
-# NEXUS command directory
+# Discord command reference
 
-Generated directly from the runtime manifest. 100 top-level slash commands; 286 invocations including nested subcommands. Angle brackets indicate required arguments; square brackets optional. All use the per-server default cooldown (3 seconds unless configured), with command manager overrides, and feature action cooldowns. /server manage requires Moderate Members for history/notes, Ban Members for tempban, Manage Nicknames for nickname, and Manage Messages for purge. Support tickets and giveaways are managed through authorized commands, dashboard and panels. /server rescue requires guild owner where applicable.
+Generated from the V17 command manifest. Availability depends on enabled modules, permissions, and the Discord-side registered command tree. Required options are marked with an asterisk.
 
-Canonical commands: /balance, /bank richlist, /rank, /leaderboard, /coinflip play. Basic text commands: configured prefix or bot mention + help, ping, serverinfo and supported pet actions (opt-in).
 
 ## Moderation
 
-- **`/softban <user> <reason>`** — Ban and immediately unban a member to remove recent messages. Permission: BanMembers. Arguments: user (Discord member); reason (Required moderation reason).
-- **`/kick <user> <reason>`** — Remove a member from the server and record a moderation case. Permission: KickMembers. Arguments: user (Discord member); reason (Required moderation reason).
-- **`/unban <user_id> <reason>`** — Remove a server ban using the Discord user ID. Permission: BanMembers. Arguments: user_id (User ID); reason (Required moderation reason).
-- **`/case <case_id>`** — Look up a moderation case by its unique case number. Permission: ModerateMembers. Arguments: case_id (case id).
-- **`/slowmode <seconds>`** — Set how long members must wait between messages in this channel. Permission: ManageChannels. Arguments: seconds (seconds).
-- **`/unlock <reason>`** — Restore the channel permissions saved by the Nexus lock action. Permission: ManageChannels. Arguments: reason (Required moderation reason).
-- **`/ban add <user> <reason>`** — Ban a member with an audited reason. Permission: BanMembers. Arguments: user (Discord member); reason (Required moderation reason).
-- **`/ban list`** — List recent active bans. Permission: BanMembers.
-- **`/ban check <user_id>`** — Inspect a user’s ban and recorded actor. Permission: BanMembers. Arguments: user_id (Discord user ID).
-- **`/warn add <user> <reason> [points] [preset]`** — Issue a warning and record points. Permission: ModerateMembers. Arguments: user (Discord member); reason (Required moderation reason); points (points); preset (Choose a saved warning type).
-- **`/warn list <user>`** — View a member’s active warnings. Permission: ModerateMembers. Arguments: user (Discord member).
-- **`/warn clear <user> <reason>`** — Forgive all active warnings. Permission: ModerateMembers. Arguments: user (Discord member); reason (Required moderation reason).
-- **`/warn remove <case_id>`** — Forgive an individual warning. Permission: ModerateMembers. Arguments: case_id (case id).
-- **`/lock channel <reason>`** — Lock the current channel. Permission: ManageChannels. Arguments: reason (Required moderation reason).
-- **`/lock list`** — List saved channel locks. Permission: ManageChannels.
-- **`/purne type <type> [count] [reason]`** — Remove bot or human messages. Permission: ManageMessages. Arguments: type (Author type; choices bot, human); count (count); reason (Moderation reason).
-- **`/purne user [count] [user] [reason]`** — Remove recent messages from a chosen member. Permission: ManageMessages. Arguments: count (count); user (Discord member); reason (Moderation reason).
-- **`/note add <user> <reason>`** — Record a private staff note. Permission: ModerateMembers. Arguments: user (Discord member); reason (Reason for this action).
-- **`/note list <user>`** — List private moderator notes. Permission: ModerateMembers. Arguments: user (Discord member).
-- **`/note remove <case_id>`** — Deactivate a moderator note. Permission: ModerateMembers. Arguments: case_id (case id).
-- **`/reason <case_id> <reason>`** — Amend a case reason while preserving the previous value. Permission: ModerateMembers. Arguments: case_id (case id); reason (Reason for this action).
-- **`/timeout add <user> <seconds> <reason>`** — Moderation: timeout. Permission: ModerateMembers. Arguments: user (Discord member); seconds (seconds); reason (Required moderation reason).
-- **`/timeout mute <user> <seconds> <reason>`** — Temporarily restrict a member using Discord timeout. Permission: ModerateMembers. Arguments: user (Discord member); seconds (seconds); reason (Required moderation reason).
-- **`/timeout unmute <user> <reason>`** — Moderation: unmute. Permission: ModerateMembers. Arguments: user (Discord member); reason (Required moderation reason).
-- **`/timeout untimeout <user> <reason>`** — Remove a Discord timeout from a member. Permission: ModerateMembers. Arguments: user (Discord member); reason (Required moderation reason).
+| Command | Description | Options |
+|---|---|---|
+| `/softban` | Clean up a member's recent messages with a ban and immediate unban. | `user*`, `reason*` |
+| `/kick` | Kick a member and log the reason. | `user*`, `reason*` |
+| `/unban` | Give a banned member another chance using their user ID. | `user_id*`, `reason*` |
+| `/case` | Look up a moderation case by number. | `case_id*` |
+| `/slowmode` | Give this chat a little breathing room. | `seconds*` |
+| `/unlock` | Reopen a channel locked by Nexus. | `reason*` |
+| `/ban add` | Ban a member and log why. | `user*`, `reason*` |
+| `/ban list` | See who's banned from this server. |  |
+| `/ban check` | Look up a ban, its reason and who issued it. | `user_id*` |
+| `/warn add` | Give a member a warning. | `user*`, `reason*`, `points`, `preset` |
+| `/warn list` | Check a member's active warnings. | `user*` |
+| `/warn clear` | Clear all active warnings for a member. | `user*`, `reason*` |
+| `/warn remove` | Remove one warning by case number. | `case_id*` |
+| `/lock channel` | Stop members from chatting in this channel. | `reason*` |
+| `/lock list` | See the channels Nexus has locked. |  |
+| `/purne type` | Delete recent bot or human messages. | `type*`, `count`, `reason` |
+| `/purne user` | Clear recent messages from a member or this channel. | `count`, `user`, `reason` |
+| `/note add` | Leave a private note for the mod team. | `user*`, `reason*` |
+| `/note list` | Read a member's private staff notes. | `user*` |
+| `/note remove` | Remove a staff note by case number. | `case_id*` |
+| `/reason` | Update a case reason and optionally attach private image evidence | `case_id*`, `reason*`, `evidence` |
+| `/timeout add` | Give a member a temporary time-out. | `user*`, `seconds*`, `reason*` |
+| `/timeout mute` | Temporarily stop a member from interacting. | `user*`, `seconds*`, `reason*` |
+| `/timeout unmute` | Let a timed-out member chat again. | `user*`, `reason*` |
+| `/timeout untimeout` | End a member's timeout early. | `user*`, `reason*` |
+| `/manage amend` | Append a case amendment | `case*`, `note*` |
+| `/manage evidence` | Attach private case evidence | `case*`, `file*` |
+| `/manage materials` | List case material references | `case*` |
+| `/manage lockdown` | Owner: lock selected emergency channels |  |
+| `/manage unlockdown` | Owner: restore emergency channels |  |
+| `/manage tempban` | Ban a member for a defined time | `user*`, `minutes*`, `reason*` |
+| `/manage note` | Record a confidential staff note | `user*`, `reason*` |
+| `/manage history` | Read a member case history | `user*` |
+| `/manage nickname` | Set a member nickname | `user*`, `name*` |
+| `/manage purge` | Purge by filter | `count*`, `filter*`, `user` |
 
 ## Economy
 
-- **`/balance [user]`** — View your or another member’s Nexus Coins wallet and bank balance. Permission: Any member. Arguments: user (Discord member).
-- **`/work`** — Complete a shift to earn Nexus Coins according to server rewards. Permission: Any member.
-- **`/daily`** — Claim your daily Nexus Coins reward when the cooldown expires. Permission: Any member.
-- **`/weekly`** — Claim your weekly Nexus Coins reward when available. Permission: Any member.
-- **`/monthly`** — Manage Nexus Coins and member rewards. Permission: Any member.
-- **`/give <user> <amount>`** — Transfer Nexus Coins from your wallet to another server member. Permission: Any member. Arguments: user (Discord member); amount (amount).
-- **`/credit <user> <amount>`** — Add Nexus Coins to a member balance. Permission: Administrator. Arguments: user (Discord member); amount (amount).
-- **`/debit <user> <amount>`** — Remove Nexus Coins from a member balance. Permission: Administrator. Arguments: user (Discord member); amount (amount).
-- **`/pets view`** — View active companion or browse owned pets. Permission: Any member.
-- **`/pets buy <species> <name> [variant]`** — Adopt a companion. Permission: Any member. Arguments: species (Species; choices dog, cat, rabbit, fox, wolf, owl, parrot, tiger, dragon, turtle, axolotl); name (Pet name); variant (Variety from list).
-- **`/pets care [food] [amount]`** — Feed your companion a compatible food. Permission: Any member. Arguments: food (Food; choices kibble, meat, biscuit, fishbite, catfood, cattreat, carrot, hay, greens, berries, prey, rawmeat, bones, premium, insects, seeds, fruit, nuts, fantasy, ember, crystal); amount (amount).
-- **`/pets rooms [room]`** — Browse, buy or select a companion room. Permission: Any member. Arguments: room (Room; choices basic, cozy, garden).
-- **`/pets statis`** — View companion progression and statistics. Permission: Any member.
-- **`/pets activity <activity>`** — Play, walk or claim the daily care reward. Permission: Any member. Arguments: activity (Activity; choices play, walk, daily).
-- **`/pets sitter`** — Hire a sitter for 24 hours. Permission: Any member.
-- **`/pets list`** — Browse all companions and ownership. Permission: Any member.
-- **`/pets rename <name>`** — Rename active companion. Permission: Any member. Arguments: name (New name).
-- **`/pets select <species>`** — Select active pet. Permission: Any member. Arguments: species (Species; choices dog, cat, rabbit, fox, wolf, owl, parrot, tiger, dragon, turtle, axolotl).
-- **`/pets shop [food] [amount]`** — Browse food or purchase it. Permission: Any member. Arguments: food (Optional food to buy; choices kibble, meat, biscuit, fishbite, catfood, cattreat, carrot, hay, greens, berries, prey, rawmeat, bones, premium, insects, seeds, fruit, nuts, fantasy, ember, crystal); amount (amount).
-- **`/pets inventory`** — View food, Pet Coins and loot boxes. Permission: Any member.
-- **`/pets lootbox [tier] [amount]`** — View or open one to ten loot boxes. Permission: Any member. Arguments: tier (Loot box tier; choices common, rare, epic, legendary); amount (amount).
-- **`/shop [item]`** — Browse the configured server shop, items and role rewards. Permission: Any member. Arguments: item (Optional category ID).
-- **`/inventory`** — View the collectible items and quantities in your inventory. Permission: Any member.
-- **`/crime`** — Attempt a fictional heist with a chance of a fine. Permission: Any member.
-- **`/steal`** — Attempt to steal coins from an imaginary vault. Permission: Any member.
-- **`/beg`** — Ask a fictional stranger for a small coin reward. Permission: Any member.
-- **`/dig`** — Dig for hidden objects and earn a small coin reward. Permission: Any member.
-- **`/streak`** — View your current reward and activity streaks. Permission: Any member.
-- **`/bet dice <stake>`** — Stake Nexus Coins on dice. Permission: Any member. Arguments: stake (stake).
-- **`/bet slots <stake>`** — Stake Nexus Coins on slots. Permission: Any member. Arguments: stake (stake).
-- **`/bet free-slots`** — Play a free slot simulation without coins. Permission: Any member.
-- **`/blackjack <stake>`** — Play blackjack with an optional server-enabled Nexus Coin stake. Permission: Any member. Arguments: stake (stake).
-- **`/snakeeyes <stake>`** — Play snakeeyes with an optional server-enabled Nexus Coin stake. Permission: Any member. Arguments: stake (stake).
-- **`/cups <stake> <cup>`** — Play cups with an optional server-enabled Nexus Coin stake. Permission: Any member. Arguments: stake (stake); cup (cup).
-- **`/item buy <item> [amount]`** — Purchase a server shop item. Permission: Any member. Arguments: item (Item ID); amount (amount).
-- **`/item refund <item> [amount]`** — Preview a refund. Permission: Any member. Arguments: item (Item ID); amount (amount).
-- **`/item use <item>`** — Consume an eligible item. Permission: Any member. Arguments: item (Item ID).
-- **`/item info <item>`** — View details of a shop item. Permission: Any member. Arguments: item (Item ID).
-- **`/bank deposit <amount>`** — Move Nexus Coins from your wallet to your bank account. Permission: Any member. Arguments: amount (Positive amount or all).
-- **`/bank withdraw <amount>`** — Withdraw Nexus Coins from your bank into your wallet. Permission: Any member. Arguments: amount (Positive amount or all).
-- **`/bank richlist`** — View the wealthiest members by wallet and bank balance. Permission: Any member.
+| Command | Description | Options |
+|---|---|---|
+| `/balance` | Check how many coins you or someone else has. | `user` |
+| `/work` | Clock in, do some work and earn coins. |  |
+| `/daily` | Grab your daily coins. Come back tomorrow for more! |  |
+| `/weekly` | It's payday! Collect your weekly coins. |  |
+| `/monthly` | Collect your big monthly payday. |  |
+| `/give` | Send some coins to a friend. | `user*`, `amount*` |
+| `/shop` | Go shopping for items, perks and roles. | `item` |
+| `/inventory` | See all the stuff you've collected. |  |
+| `/crime` | Try a fictional heist. Success pays; failure can cost you. |  |
+| `/steal` | Try your luck stealing coins from the imaginary vault. |  |
+| `/beg` | Ask a fictional stranger for spare change. |  |
+| `/dig` | Grab a shovel and see what you dig up. |  |
+| `/streak` | See how long you've kept your reward streak going. |  |
+| `/bet dice` | Roll the dice and see if your coin wager pays off. | `stake*` |
+| `/bet slots` | Spin the slots with virtual coins. | `stake*` |
+| `/bet free-slots` | Spin for fun without risking any coins. |  |
+| `/blackjack` | Try to beat the dealer without going over 21. | `stake*` |
+| `/snakeeyes` | Bet virtual coins on rolling a pair of ones. | `stake*` |
+| `/cups` | Find the prize hiding under a cup. | `stake*`, `cup*` |
+| `/item buy` | Pick up something from the server shop. | `item*`, `amount` |
+| `/item refund` | See what you can get back for an eligible item. | `item*`, `amount` |
+| `/item use` | Use something from your inventory. | `item*` |
+| `/item info` | Take a closer look at a shop item. | `item*` |
+| `/bank deposit` | Stash your wallet coins in the bank. | `amount*` |
+| `/bank withdraw` | Take some savings out of your bank. | `amount*` |
+| `/bank richlist` | See who's sitting on the biggest fortune. |  |
+| `/coin credit` | Add Nexus Coins to a member balance | `user*`, `amount*` |
+| `/coin debit` | Remove Nexus Coins from a member balance | `user*`, `amount*` |
 
 ## Leveling
 
-Presentation: /rank returns only its PNG attachment (existing custom card settings retained). /leaderboard shows the all-time top-ten image; /rankings weekly and /rankings monthly show period highlight images. Period XP is separate from lifetime level. Existing configuration switches apply.
-
-- **`/rank [user]`** — View a member’s level, XP progress and personalized rank card. Permission: Any member. Arguments: user (Discord member).
-- **`/leaderboard`** — View this server’s top members ranked by total XP. Permission: Any member.
-- **`/setlevel <user> <level>`** — Set a member’s level by adjusting their experience points. Permission: Administrator. Arguments: user (Discord member); level (level).
-- **`/xp add <user> <amount>`** — Add XP to a member. Permission: Administrator. Arguments: user (Discord member); amount (amount).
-- **`/xp remove <user> <amount>`** — Subtract XP from a member. Permission: Administrator. Arguments: user (Discord member); amount (amount).
-- **`/xp reset <user>`** — Reset a member’s XP. Permission: Administrator. Arguments: user (Discord member).
+| Command | Description | Options |
+|---|---|---|
+| `/rank` | Check out your rank card or someone else's. | `user` |
+| `/leaderboard` | View overall, weekly or monthly server XP rankings | `period` |
+| `/add` | Owner only: add or remove experience or levels | `user*`, `type*`, `adjust*`, `amount*` |
 
 ## Games
 
-- **`/8ball <question>`** — Ask the magic ball. Permission: Any member. Arguments: question (Question).
-- **`/td`** — Choose a community-safe Truth or Dare. Permission: Any member.
-- **`/trivia [answer]`** — Answer four-option general knowledge questions in an interactive round. Permission: Any member. Arguments: answer (Optional answer to an active trivia round).
-- **`/wordguess [guess]`** — Guess a word using the clue and interactive answer controls. Permission: Any member. Arguments: guess (Optional guess for an active word round).
-- **`/riddle`** — Solve a riddle with an interactive answer box and limited attempts. Permission: Any member.
-- **`/hangman`** — Guess letters to reveal the hidden word before your attempts run out. Permission: Any member.
-- **`/arcade <game>`** — Play 2048, Snake, Battleship or a reaction challenge with interactive controls. Permission: Any member. Arguments: game (Select an arcade game; choices 2048, snake, battleship, reaction).
-- **`/game tictactoe <user>`** — Challenge another member to Tic-Tac-Toe. Permission: Any member. Arguments: user (Discord member).
-- **`/game rps [choice]`** — Play Rock Paper Scissors. Permission: Any member. Arguments: choice (Optional direct choice; choices rock, paper, scissors).
-- **`/game connect4 <user>`** — Challenge a member to Connect Four. Permission: Any member. Arguments: user (Discord member).
-- **`/game puzzle <game>`** — Play an interactive solo puzzle. Permission: Any member. Arguments: game (Select a puzzle; choices scramble, number, math, higher-lower, memory, typing, daily).
-- **`/game petfight`** — Train your companion in a friendly practice match. Permission: Any member.
-- **`/gamescore <game>`** — View a game leaderboard. Permission: Any member. Arguments: game (Select a game leaderboard; choices hangman, scramble, number, math, trivia, higher-lower, memory, typing, daily, wordguess, riddle, 2048, snake, battleship, reaction, rps).
+| Command | Description | Options |
+|---|---|---|
+| `/8ball` | Ask the magic ball a question. It might know the answer. | `question*` |
+| `/td` | Truth or dare? Pick your challenge. |  |
+| `/trivia` | Think you know your stuff? Take a trivia question. | `answer` |
+| `/wordguess` | Use the clue to figure out the hidden word. | `guess` |
+| `/riddle` | Put your brain to work on a riddle. |  |
+| `/hangman` | Guess the word before you run out of chances. |  |
+| `/arcade` | Take a break and play an arcade game. | `game*` |
+| `/game tictactoe` | Challenge a friend to three in a row. | `user*` |
+| `/game rps` | Rock, paper or scissors? Make your move. | `choice`, `user` |
+| `/game connect4` | Challenge a friend to connect four. | `user*` |
+| `/game puzzle` | Give your brain a solo puzzle to solve. | `game*` |
+| `/game guess` | Identify an anime character from a blurred image. | `user` |
+| `/game album` | Identify an album from its title clue or cover when available. | `user` |
+| `/game wordle` | Find the daily five-letter character name. |  |
+| `/game onepiece-quiz` | Test your knowledge of the series. | `user` |
+| `/game bombparty` | Find a valid word containing the displayed syllable. | `user` |
+| `/game spellrace` | Type the displayed word before your opponent. | `user` |
+| `/game hangman` | Reveal a hidden word before running out of attempts. | `user` |
+| `/game minesweeper` | Reveal safe tiles and avoid hidden mines. |  |
+| `/game bingo` | Complete a line on a randomly generated number board. | `user` |
+| `/game elimination` | A fictional random elimination round with no weapons or stakes. | `user*` |
+| `/game score` | View game scores and rankings | `game*` |
 
 ## Fun
 
-- **`/joke [category]`** — Choose a joke category or get a random community-friendly joke. Permission: Any member. Arguments: category (Choose a joke category (random by default); choices random, dad, puns, programming, animals, food, science, math, school, music, sports, everyday, nature).
-- **`/roast [user]`** — Share a friendly fictional roast with an opted-in member. Permission: Any member. Arguments: user (Discord member).
-- **`/compliment [user]`** — Send a randomly selected positive compliment to a member. Permission: Any member. Arguments: user (Discord member).
-- **`/coinflip play`** — Flip a coin without stakes. Permission: Any member.
-- **`/coinflip bid <stake> <side>`** — Stake coins on heads or tails. Permission: Any member. Arguments: stake (stake); side (Choose a side; choices heads, tails).
-- **`/meme random [type]`** — Discover a random picture or text meme. Permission: Any member. Arguments: type (Choose a meme format (random by default); choices random, text, image).
-- **`/meme meirl`** — Discover a relatable everyday meme. Permission: Any member.
-- **`/meme casual`** — Discover a casual community meme. Permission: Any member.
-- **`/meme pokecard <name> <description>`** — Create an original fan-inspired collectible card. Permission: Any member. Arguments: name (Card name); description (Card description).
-- **`/meme yugioh <name> <description>`** — Create an original fan-inspired collectible card. Permission: Any member. Arguments: name (Card name); description (Card description).
-- **`/colour show`** — Generate a random color. Permission: Any member.
-- **`/colour palette`** — View a palette. Permission: Any member.
-- **`/colour role`** — Select the configured color role. Permission: Any member.
-- **`/colour attack`** — Identify a displayed hexadecimal color. Permission: Any member.
-- **`/dice [sides]`** — Roll a die with a selectable number of sides. Permission: Any member. Arguments: sides (sides).
-- **`/xkcd`** — Read a random xkcd comic. Permission: Any member.
-- **`/text emoji <text>`** — Append a playful emoji to each word. Permission: Any member. Arguments: text (Text).
-- **`/text lenguage <query> <language>`** — Translate text between languages. Permission: Any member. Arguments: query (Text); language (Pair e.g. en|hi).
-- **`/text symbol <text>`** — Convert ASCII letters to full-width symbols. Permission: Any member. Arguments: text (Text).
-- **`/text style <text> <style>`** — Reverse or space out text. Permission: Any member. Arguments: text (Text); style (Choose style; choices reverse, spacing, flip).
-- **`/text cowsay <text>`** — Let a friendly cow say your message. Permission: Any member. Arguments: text (Message).
-- **`/auto roast add`** — Opt into automatic roasts. Permission: Any member.
-- **`/auto roast remove`** — Opt out of automatic roasts. Permission: Any member.
-- **`/auto roast list`** — View your roast preference. Permission: Any member.
-- **`/fun content <kind>`** — Discover a dad joke, pun, question, quote, fact or conversation starter. Permission: Any member. Arguments: kind (Choose a kind of entertainment; choices dadjoke, pun, truth, dare, never, quote, conversation, challenge, fact, wouldyou).
-- **`/fun mixname <first> <second>`** — Blend two names into a playful nickname. Permission: Any member. Arguments: first (First name); second (Second name).
-- **`/fun rate <subject>`** — Get a playful rating for an idea or object. Permission: Any member. Arguments: subject (Something to rate).
-- **`/fun ship <user>`** — Generate a fictional compatibility score. Permission: Any member. Arguments: user (Discord member).
-- **`/fun kill [user]`** — Create a fictional arcade defeat scene. Permission: Any member. Arguments: user (Discord member).
-- **`/fun complaint`** — Share a lighthearted fictional complaint. Permission: Any member.
-- **`/fun praise [user]`** — Share a friendly compliment. Permission: Any member. Arguments: user (Discord member).
-- **`/fun quote`** — Discover a thought-provoking original quote. Permission: Any member.
-- **`/fun lovecalc <user>`** — Fictional entertainment score. Permission: Any member. Arguments: user (Discord member).
-- **`/fun pickteam <names>`** — Shuffle participants into two teams. Permission: Any member. Arguments: names (Comma-separated participant names).
-- **`/fun wanted [user]`** — Fictional wanted poster. Permission: Any member. Arguments: user (Discord member).
+| Command | Description | Options |
+|---|---|---|
+| `/joke` | Need a laugh? Get a joke or pick a topic. | `category` |
+| `/roast` | Playfully roast a friend who opted in. | `user` |
+| `/compliment` | Make someone's day with a nice compliment. | `user` |
+| `/coinflip play` | Heads or tails? Leave it up to a coin. |  |
+| `/coinflip bid` | Pick heads or tails and wager virtual coins. | `stake*`, `side*` |
+| `/meme random` | Grab a random meme or choose a topic. | `type`, `category` |
+| `/meme external` | Find a meme from an external community source. | `category` |
+| `/meme meirl` | Find a meme that hits a little too close to home. |  |
+| `/meme casual` | Get a laid-back community meme. |  |
+| `/colour show` | Discover a random color and its values. |  |
+| `/colour palette` | Find a little color inspiration. |  |
+| `/colour role pick` | Choose an available color role | `color` |
+| `/colour role list` | List available color roles |  |
+| `/colour role remove` | Remove your Nexus color role |  |
+| `/colour attack` | Think fast! Identify the color on screen. |  |
+| `/dice` | Roll a die with as many sides as you choose. | `sides` |
+| `/xkcd` | Read a random comic from xkcd. |  |
+| `/text emoji` | Add a playful emoji to every word. | `text*` |
+| `/text lenguage` | Say it in another language. | `query*`, `language*` |
+| `/text symbol` | Turn ordinary letters into full-width symbols. | `text*` |
+| `/text style` | Flip, reverse or space out your words. | `text*`, `style*` |
+| `/text cowsay` | Let a cow do the talking for you. | `text*` |
+| `/auto selfroast add` | Sign yourself up for an hourly roast. |  |
+| `/auto selfroast remove` | Stop your hourly roasts. |  |
+| `/auto selfroast view` | View your hourly roast preference |  |
+| `/auto roast on` | Enable a personal keyword or mention roast trigger. | `name*`, `word*`, `match` |
+| `/auto roast off` | Remove one of your roast triggers. | `name*` |
+| `/auto roast list` | View your active roast triggers. | `page` |
+| `/auto wlcm on` | Turn on casual welcomes in a channel. | `channel*`, `type*`, `gif` |
+| `/auto wlcm off` | Turn off casual welcomes. |  |
+| `/auto wlcm config` | Check your server's casual welcome settings privately. |  |
+| `/fun content` | Get a fact, pun, quote, question or conversation starter. | `kind*` |
+| `/fun mixname` | Mash two names together and see what you get. | `first*`, `second*` |
+| `/fun rate` | Get a just-for-fun rating for something. | `subject*` |
+| `/fun ship` | See how compatible two people are, just for fun. | `user*` |
+| `/fun kill` | Create a fictional arcade defeat scene. | `user` |
+| `/fun praise` | Show someone a little appreciation. | `user` |
+| `/fun quote` | Find a thought to brighten your day. |  |
+| `/fun lovecalc` | Calculate a fictional love score, just for laughs. | `user*` |
+| `/fun pickteam` | Shuffle your group into two teams. | `names*` |
+| `/fun wanted` | Make a fictional wanted poster for a friend. | `user` |
+| `/fun choose` | Randomly choose from comma-separated options | `options*` |
+| `/complaint` | Share a lighthearted complaint with an opted-in member | `user` |
 
 ## Utilities
 
-- **`/ping`** — Check the live Discord gateway latency of the Nexus bot. Permission: Any member.
-- **`/banner [user]`** — Display a member’s Discord profile banner when available. Permission: Any member. Arguments: user (Discord member).
-- **`/help [command]`** — Browse the available Nexus commands and their usage information. Permission: Any member. Arguments: command (Command name).
-- **`/afk set [reason]`** — Set an away status. Permission: Any member. Arguments: reason (Reason).
-- **`/afk remove`** — Clear your away status. Permission: Any member.
-- **`/afk toggle`** — Toggle your away status. Permission: Any member.
-- **`/afk list`** — View members with away status. Permission: Any member.
-- **`/birthday set <month> <day>`** — Save your birthday without a birth year. Permission: Any member. Arguments: month (month); day (day).
-- **`/birthday remove`** — Remove your birthday. Permission: Any member.
-- **`/birthday show`** — View your saved birthday. Permission: Any member.
-- **`/faction join <name>`** — Join a configured faction. Permission: Any member. Arguments: name (Faction name).
-- **`/faction leave <name>`** — Leave a configured faction. Permission: Any member. Arguments: name (Faction name).
-- **`/faction list`** — List configured factions. Permission: Any member.
-- **`/giveaway start <prize> <minutes> <winners>`** — Schedule a new giveaway in this channel. Permission: ManageMessages. Arguments: prize (Prize name); minutes (minutes); winners (winners).
-- **`/giveaway end <id>`** — Manage giveaway end. Permission: ManageMessages. Arguments: id (Giveaway ID).
-- **`/giveaway reroll <id>`** — Manage giveaway reroll. Permission: ManageMessages. Arguments: id (Giveaway ID).
-- **`/giveaway delete <id>`** — Cancel an active giveaway. Permission: ManageMessages. Arguments: id (Giveaway ID).
-- **`/remindme add <minutes> <message>`** — Schedule a reminder delivered by DM. Permission: Any member. Arguments: minutes (minutes); message (Reminder text).
-- **`/remindme list`** — List pending reminders. Permission: Any member.
-- **`/maths <expression>`** — Evaluate arithmetic expressions without running code. Permission: Any member. Arguments: expression (Arithmetic expression).
-- **`/define <query>`** — Look up an English word in a dictionary. Permission: Any member. Arguments: query (English word).
-- **`/translate <query> <language>`** — Translate text using a two-language code pair. Permission: Any member. Arguments: query (Text to translate); language (Language pair e.g. en|hi).
-- **`/search anime <query>`** — Search anime by name. Permission: Any member. Arguments: query (Search term).
-- **`/search movie <query>`** — Search movie by name. Permission: Any member. Arguments: query (Search term).
-- **`/search app <query>`** — Search app by name. Permission: Any member. Arguments: query (Search term).
-- **`/search song <query>`** — Search song by name. Permission: Any member. Arguments: query (Search term).
-- **`/tempvc lock`** — Lock your voice room. Permission: Any member.
-- **`/tempvc unlock`** — Unlock your voice room. Permission: Any member.
-- **`/tempvc add <user>`** — Allow a member to join your voice room. Permission: Any member. Arguments: user (Discord member).
-- **`/ticket add <user>`** — Add a member to this support ticket. Permission: Any member. Arguments: user (Discord member).
-- **`/ticket delete <confirm>`** — Close and delete this ticket channel after confirmation. Permission: Any member. Arguments: confirm (Confirm permanent Discord channel deletion).
-- **`/starboard`** — Browse recorded highlighted messages you can access. Permission: Any member.
+| Command | Description | Options |
+|---|---|---|
+| `/ping` | Pong! See how quickly Nexus is responding. |  |
+| `/banner` | Take a look at a member's profile banner. | `user` |
+| `/help` | Not sure where to start? Find a command here. | `command` |
+| `/afk set` | Tell everyone you're away for a bit. | `reason` |
+| `/afk remove` | Clear your away status when you get back. |  |
+| `/afk toggle` | Switch your away status on or off. |  |
+| `/afk list` | See who's away right now. |  |
+| `/birthday set` | Tell Nexus your birthday without sharing your birth year. | `month*`, `day*` |
+| `/birthday remove` | Remove your saved birthday. |  |
+| `/birthday show` | Check the birthday you've saved. |  |
+| `/faction join` | Join a faction that's available in this server. | `name*` |
+| `/faction leave` | Leave your current faction. | `name*` |
+| `/faction list` | See all available factions. |  |
+| `/giveaway start` | Start a giveaway for your server. | `prize*`, `minutes*`, `winners*` |
+| `/giveaway end` | End a giveaway and choose its winners. | `id*` |
+| `/giveaway reroll` | Pick new winners for a finished giveaway. | `id*` |
+| `/giveaway delete` | Cancel an active giveaway. | `id*` |
+| `/remindme add` | Ask Nexus to DM you a reminder later. | `minutes*`, `message*` |
+| `/remindme list` | See your upcoming reminders. |  |
+| `/maths` | Let Nexus do the math for you. | `expression*` |
+| `/define` | Find out what an English word means. | `query*` |
+| `/translate now` | Translate a word, phrase or message to a selected language. | `word*`, `language*` |
+| `/translate setting` | Choose your preferred language for mention-reply translation. |  |
+| `/search anime` | Find an anime by its name. | `query*` |
+| `/search movie` | Find a movie by its title. | `query*` |
+| `/search app` | Look up an app by name. | `query*` |
+| `/search song` | Find a song by its title. | `query*` |
+| `/tempvc lock` | Lock the voice room you own. |  |
+| `/tempvc unlock` | Open your voice room to others again. |  |
+| `/tempvc add` | Let a member into your voice room. | `user*` |
+| `/ticket add` | Invite a member into this support ticket. | `user*` |
+| `/ticket delete` | Close and delete this ticket after confirmation. | `confirm*` |
+| `/starboard` | Browse the server's highlighted messages you can see. |  |
+| `/lookup weather` | Look up weather | `query*` |
+| `/lookup dictionary` | Look up dictionary | `query*` |
+| `/lookup github` | Look up github | `query*` |
+| `/lookup steam` | Look up steam | `query*` |
+| `/lookup timezone` | Look up timezone | `query*` |
 
 ## Platform
 
-- **`/server status`** — Check bot status. Permission: Any member.
-- **`/server setup`** — Open the authorized dashboard. Permission: Any member.
-- **`/server sync`** — Refresh Discord resources. Permission: Any member.
-- **`/server rescue-issue`** — Issue a one-time owner rescue key. Permission: Any member.
-- **`/server rescue-use <key>`** — Redeem a rescue key in this channel. Permission: Any member. Arguments: key (One-time key).
-- **`/server appeal <case_id> <reason>`** — Appeal your own case. Permission: Any member. Arguments: case_id (case id); reason (Appeal reason).
-- **`/server report <target> <reason>`** — Submit a private member report. Permission: Any member. Arguments: target (Member to report); reason (Report reason).
-- **`/server manage amend <case> <note>`** — Append a case amendment. Permission: Any member. Arguments: case (case); note (Amendment).
-- **`/server manage evidence <case> <file>`** — Attach private case evidence. Permission: Any member. Arguments: case (case); file (Evidence attachment, max 1 MB).
-- **`/server manage materials <case>`** — List case material references. Permission: Any member. Arguments: case (case).
-- **`/server manage lockdown`** — Owner: lock selected emergency channels. Permission: Any member.
-- **`/server manage unlockdown`** — Owner: restore emergency channels. Permission: Any member.
-- **`/server manage tempban <user> <minutes> <reason>`** — Ban a member for a defined time. Permission: Any member. Arguments: user (Discord member); minutes (minutes); reason (Required reason).
-- **`/server manage note <user> <reason>`** — Record a confidential staff note. Permission: Any member. Arguments: user (Discord member); reason (Note).
-- **`/server manage history <user>`** — Read a member case history. Permission: Any member. Arguments: user (Discord member).
-- **`/server manage nickname <user> <name>`** — Set a member nickname. Permission: Any member. Arguments: user (Discord member); name (New nickname).
-- **`/server manage purge <count> <filter> [user]`** — Purge by filter. Permission: Any member. Arguments: count (count); filter (Choose filter; choices bots, links, attachments, member); user (Discord member).
-- **`/server auction list`** — List active auctions. Permission: Any member.
-- **`/server auction cancel <id>`** — Cancel auction without bids. Permission: Any member. Arguments: id (Auction ID).
-- **`/server auction credits`** — View settlement credits. Permission: Any member.
-- **`/server auction claim`** — Claim available settlement credits. Permission: Any member.
-- **`/server community giveaway-reroll <id>`** — Reroll a completed giveaway. Permission: Any member. Arguments: id (Giveaway ID).
-- **`/server community count-status`** — View counting progress. Permission: Any member.
-- **`/server community count-reset`** — Reset counting progress. Permission: Any member.
-- **`/server community voice-name <name>`** — Rename your room. Permission: Any member. Arguments: name (Room name).
-- **`/server community voice-limit <limit>`** — Set your room size. Permission: Any member. Arguments: limit (limit).
-- **`/server community voice-lock`** — Lock your room. Permission: Any member.
-- **`/server community voice-unlock`** — Unlock your room. Permission: Any member.
-- **`/server community voice-transfer <user>`** — Transfer voice room ownership. Permission: Any member. Arguments: user (Discord member).
-- **`/rankings weekly`** — Current UTC week XP leaderboard. Permission: Any member.
-- **`/rankings monthly`** — Current UTC month XP leaderboard. Permission: Any member.
-- **`/rankings profile`** — Your XP and prestige profile. Permission: Any member.
-- **`/rankings prestige`** — Reset eligible level for a prestige point. Permission: Any member.
-- **`/tools lookup weather <query>`** — Look up weather. Permission: Any member. Arguments: query (Lookup query).
-- **`/tools lookup dictionary <query>`** — Look up dictionary. Permission: Any member. Arguments: query (Lookup query).
-- **`/tools lookup github <query>`** — Look up github. Permission: Any member. Arguments: query (Lookup query).
-- **`/tools lookup steam <query>`** — Look up steam. Permission: Any member. Arguments: query (Lookup query).
-- **`/tools lookup timezone <query>`** — Look up timezone. Permission: Any member. Arguments: query (Lookup query).
-- **`/tools lookup translate <query> <language>`** — Translate text using public provider. Permission: Any member. Arguments: query (Text to translate); language (Language pair e.g. en|fr).
-- **`/tools tools timestamp <seconds>`** — Convert unix seconds to Discord timestamp. Permission: Any member. Arguments: seconds (seconds).
-- **`/tools tools convert <value> <unit>`** — Convert common units. Permission: Any member. Arguments: value (value); unit (Choose unit; choices km-mi, mi-km, kg-lb, lb-kg, c-f, f-c).
-- **`/tools tools choose <options>`** — Randomly select a comma-separated option. Permission: Any member. Arguments: options (List of choices).
-- **`/privacy preferences`** — Show what Nexus stores. Permission: Any member.
-- **`/privacy export`** — Export your own current records. Permission: Any member.
-- **`/privacy delete`** — Remove optional profile data. Permission: Any member.
-- **`/bookmark save <link>`** — Save a message link. Permission: Any member. Arguments: link (Discord message link).
-- **`/bookmark list`** — List private bookmarks. Permission: Any member.
-- **`/bookmark remove <id>`** — Remove a bookmark. Permission: Any member. Arguments: id (Bookmark ID).
+| Command | Description | Options |
+|---|---|---|
+| `/server status` | Check whether Nexus is ready and responding. |  |
+| `/server setup` | Open the Nexus dashboard for this server. |  |
+| `/server rescue-issue` | Create a one-time owner rescue key. |  |
+| `/server rescue-use` | Redeem your rescue key in this channel. | `key*` |
+| `/server appeal` | Appeal a moderation case against you. | `case_id*`, `reason*` |
+| `/server report` | Send a private report to the mod team. | `target*`, `reason*` |
+| `/tools timestamp` | Convert unix seconds to Discord timestamp | `seconds*` |
+| `/tools convert` | Convert common units | `value*`, `unit*` |
+| `/bookmark save` | Save a message link for later. | `link*` |
+| `/bookmark list` | See the messages you've bookmarked. |  |
+| `/bookmark remove` | Remove a bookmark you no longer need. | `id*` |
 
 ## Messaging
 
-- **`/tag use <name> [args]`** — Run a saved tag. Permission: Any member. Arguments: name (Name); args (Optional text).
-- **`/tag add <name> <response>`** — Create a saved tag. Permission: ManageGuild. Arguments: name (Unique name); response (Response text).
-- **`/tag remove <name>`** — Remove a saved tag. Permission: ManageGuild. Arguments: name (Saved name).
-- **`/tag list`** — Browse saved tag names. Permission: Any member.
-- **`/trigger run <name> [args]`** — Run a saved trigger. Permission: Any member. Arguments: name (Trigger name); args (Optional arguments).
-- **`/trigger custom <name> [args]`** — Run a saved custom command. Permission: Any member. Arguments: name (Name); args (Optional text).
-- **`/trigger add <name> <response>`** — Create a saved trigger. Permission: ManageGuild. Arguments: name (Unique name); response (Response text).
-- **`/trigger remove <name>`** — Remove a saved trigger. Permission: ManageGuild. Arguments: name (Saved name).
-- **`/trigger view`** — Browse saved trigger names. Permission: Any member.
+| Command | Description | Options |
+|---|---|---|
+| `/trigger add` | Set up a response to a word, phrase or mention. | `name*`, `response*`, `word`, `mention`, `match`, `channel`, `cooldown` |
+| `/trigger view` | See your server's triggers or inspect one. | `name`, `page` |
+| `/trigger remove` | Delete a trigger by its name. | `name*` |
 
 ## Community
 
-- **`/form <name>`** — Open a configured application form. Permission: Any member. Arguments: name (Form name).
-- **`/poll <question> <option1> <option2>`** — Create a two-option community poll. Permission: ManageMessages. Arguments: question (Poll question); option1 (First choice); option2 (Second choice).
-- **`/suggest <idea>`** — Post a community suggestion. Permission: Any member. Arguments: idea (Your suggestion).
-- **`/verify [answer]`** — Complete the configured server verification process for access. Permission: Any member. Arguments: answer (answer).
-- **`/backup`** — Owner only: capture a private role and channel metadata snapshot. Permission: Administrator.
+| Command | Description | Options |
+|---|---|---|
+| `/form` | Open an available application form | `choose*` |
+| `/poll` | Create a poll with 2 to 10 choices and an optional image | `question*`, `option1*`, `option2*`, `option3`, `option4`, `option5`, `option6`, `option7`, `option8`, `option9`, `option10`, `image` |
+| `/suggest give` | Submit a community suggestion | `idea*` |
+| `/suggest view` | Staff: view submitted suggestions |  |
+| `/backup` | Owner only: privately snapshot roles, channels and permission overwrites |  |
+| `/count status` | View counting progress |  |
+| `/count reset` | Reset counting progress |  |
+| `/voice limit` | Set member limit | `limit*` |
+| `/voice lock` | Lock the room for new members temporarily | `period` |
+| `/voice unlock` | Restore original voice access |  |
+| `/voice transfer` | Move a member to another voice channel | `user*`, `channel*` |
 
 ## Manager
 
-- **`/role add <user> <role>`** — Assign a role to a member. Permission: ManageRoles. Arguments: user (Discord member); role (Discord role).
-- **`/role remove <user> <role>`** — Remove a role from a member. Permission: ManageRoles. Arguments: user (Discord member); role (Discord role).
-- **`/role temporary <user> <reason>`** — Assign the configured temporary role. Permission: ManageRoles. Arguments: user (Discord member); reason (Reason).
-- **`/setnick <user> <nickname>`** — Set a member’s server nickname. Permission: ManageNicknames. Arguments: user (Discord member); nickname (New nickname).
-- **`/ignore list`** — Show existing command restrictions. Permission: ManageGuild.
-- **`/ignore role <role>`** — Toggle command access for a role. Permission: ManageGuild. Arguments: role (Discord role).
-- **`/ignore channel <channel>`** — Toggle command access for a channel. Permission: ManageGuild. Arguments: channel (Discord channel).
-- **`/ignore user <user>`** — Toggle command access for a user. Permission: ManageGuild. Arguments: user (Discord member).
-- **`/announce <channel> <type> <message>`** — Send a plain announcement or a saved message template. Permission: ManageGuild. Arguments: channel (Discord channel); type (Message format; choices plain, template); message (Message text or saved template name).
+| Command | Description | Options |
+|---|---|---|
+| `/role add` | Assign one or more roles to a member. | `user*`, `role*`, `role2`, `role3`, `role4`, `role5` |
+| `/role remove` | Remove one or more roles from a member. | `user*`, `role*`, `role2`, `role3`, `role4`, `role5` |
+| `/role temporary single` | Assign the configured temporary role | `user*`, `reason*` |
+| `/role temporary mass` | Grant a temporary role to selected members | `members*`, `role*`, `minutes*` |
+| `/role temporary view` | View pending temporary roles |  |
+| `/role mass add` | Assign a role for selected or all members | `role*`, `scope*`, `members`, `confirm` |
+| `/role mass remove` | Remove a role for selected or all members | `role*`, `scope*`, `members`, `confirm` |
+| `/setnick` | Change a member's nickname on this server. | `user*`, `nickname*` |
+| `/ignore list` | See who's restricted from using commands. |  |
+| `/ignore role` | Toggle command access for a role. | `role*` |
+| `/ignore channel` | Toggle command access in a channel. | `channel*` |
+| `/ignore user` | Toggle command access for a member. | `user*` |
+| `/announce` | Post an announcement using a saved template or a new message | `channel*`, `type*`, `source*`, `template` |
 
 ## Statistics
 
-- **`/stats server <type>`** — View server activity over the last week. Permission: Any member. Arguments: type (Activity type; choices vc, text).
-- **`/stats member <type> [user]`** — View a member’s activity over the last week. Permission: Any member. Arguments: type (Activity type; choices vc, text); user (Discord member).
+| Command | Description | Options |
+|---|---|---|
+| `/stats server` | Explore recorded server activity and trends. | `type` |
+| `/stats member` | See a member's recorded activity and trends. | `type`, `user` |
 
 ## Information
 
-- **`/info server`** — View server statistics. Permission: Any member.
-- **`/info user [user]`** — View member information. Permission: Any member. Arguments: user (Discord member).
-- **`/info role <role>`** — View role permissions. Permission: Any member. Arguments: role (Discord role).
-- **`/info channel`** — View channel details. Permission: Any member.
-- **`/info nexus`** — View Nexus process uptime. Permission: Any member.
-- **`/info server-tag`** — Refresh your server tag reward. Permission: Any member.
-- **`/avater [user]`** — Display a member’s Discord avatar. Permission: Any member. Arguments: user (Discord member).
-- **`/emoji add <name> <image>`** — Upload a new server emoji. Permission: ManageEmojisAndStickers, ManageGuildExpressions. Arguments: name (Asset name); image (Discord image attachment).
-- **`/emoji image <id>`** — Display a server emoji image. Permission: Any member. Arguments: id (Asset ID).
-- **`/emoji rename <id> <name>`** — Rename a server emoji. Permission: ManageEmojisAndStickers, ManageGuildExpressions. Arguments: id (Asset ID); name (New name).
-- **`/emoji remove <id>`** — Delete a server emoji. Permission: ManageEmojisAndStickers, ManageGuildExpressions. Arguments: id (Asset ID).
-- **`/emoji steal <emoji> <name>`** — Import a custom Discord emoji from its markup. Permission: ManageEmojisAndStickers, ManageGuildExpressions. Arguments: emoji (Custom emoji markup); name (New emoji name).
-- **`/sticker add <name> <image>`** — Upload a new server sticker. Permission: ManageEmojisAndStickers, ManageGuildExpressions. Arguments: name (Asset name); image (Discord image attachment).
-- **`/sticker image <id>`** — Display a server sticker image. Permission: Any member. Arguments: id (Asset ID).
-- **`/sticker rename <id> <name>`** — Rename a server sticker. Permission: ManageEmojisAndStickers, ManageGuildExpressions. Arguments: id (Asset ID); name (New name).
-- **`/sticker remove <id>`** — Delete a server sticker. Permission: ManageEmojisAndStickers, ManageGuildExpressions. Arguments: id (Asset ID).
+| Command | Description | Options |
+|---|---|---|
+| `/info server` | Check this server's details and statistics. |  |
+| `/info user` | Get details about a Discord member. | `user` |
+| `/info role` | See what permissions a role has. | `role*` |
+| `/info channel` | Get details about a channel. |  |
+| `/info nexus` | See how long Nexus has been running. |  |
+| `/info server-tag` | Refresh your server tag role reward. |  |
+| `/avater` | Get a closer look at someone's avatar. | `user` |
+| `/emoji add` | Upload a new emoji to this server. | `name*`, `image*` |
+| `/emoji image` | Get the full image of a custom emoji. | `id*` |
+| `/emoji rename` | Give a server emoji a new name. | `id*`, `name*` |
+| `/emoji remove` | Remove a custom emoji from this server. | `id*` |
+| `/emoji steal` | Import a custom emoji using its Discord markup. | `emoji*` |
+| `/sticker add` | Upload a new sticker to this server. | `name*`, `image*` |
+| `/sticker image` | Get the image of a server sticker. | `id*` |
+| `/sticker rename` | Give a sticker a new name. | `id*`, `name*` |
+| `/sticker remove` | Remove a sticker from this server. | `id*` |
+| `/sticker steal` | Import stickers sent within the next two minutes |  |
 
 ## Images
 
-- **`/image art`** — Discover art images. Permission: Any member.
-- **`/image space`** — Discover space images. Permission: Any member.
-- **`/image food`** — Discover food images. Permission: Any member.
-- **`/image tech`** — Discover tech images. Permission: Any member.
-- **`/image nature`** — Discover nature images. Permission: Any member.
-- **`/image anime`** — Discover anime images. Permission: Any member.
-- **`/animal cat`** — Get a random cat picture. Permission: Any member.
-- **`/animal dog`** — Get a random dog picture. Permission: Any member.
-- **`/animal panda`** — Get a random panda picture. Permission: Any member.
-- **`/animal bird`** — Get a random bird picture. Permission: Any member.
-- **`/animal fox`** — Get a random fox picture. Permission: Any member.
-- **`/animal aww`** — Get a random aww picture. Permission: Any member.
-- **`/animal capybara`** — Get a random capybara picture. Permission: Any member.
-- **`/animal insect`** — Get a random insect picture. Permission: Any member.
+| Command | Description | Options |
+|---|---|---|
+| `/image art` | Find an interesting piece of art. |  |
+| `/image space` | Explore a little bit of the universe. |  |
+| `/image food` | Find a tasty-looking food picture. |  |
+| `/image tech` | See some cool technology imagery. |  |
+| `/image nature` | Take a look at the natural world. |  |
+| `/image anime` | Discover an anime-themed image. |  |
+| `/animal cat` | Get a random kitty picture. |  |
+| `/animal dog` | Find a very good dog. |  |
+| `/animal panda` | Get a cute panda picture. |  |
+| `/animal bird` | Find a random feathered friend. |  |
+| `/animal fox` | Find an adorable little fox. |  |
+| `/animal aww` | Get a random cute animal picture to brighten your day. |  |
+| `/animal capybara` | Find a chill capybara picture. |  |
+| `/animal insect` | Discover a random insect picture. |  |
 
 ## Social
 
-- **`/interect kiss [user]`** — Share a playful kiss reaction. Permission: Any member. Arguments: user (Discord member).
-- **`/interect hug [user]`** — Share a playful hug reaction. Permission: Any member. Arguments: user (Discord member).
-- **`/interect baka [user]`** — Share a playful baka reaction. Permission: Any member. Arguments: user (Discord member).
-- **`/interect bang [user]`** — Share a playful bang reaction. Permission: Any member. Arguments: user (Discord member).
-- **`/interect blush [user]`** — Share a playful blush reaction. Permission: Any member. Arguments: user (Discord member).
-- **`/interect cry [user]`** — Share a playful cry reaction. Permission: Any member. Arguments: user (Discord member).
-- **`/interect greet [user]`** — Share a playful greet reaction. Permission: Any member. Arguments: user (Discord member).
-- **`/interect slap [user]`** — Share a playful slap reaction. Permission: Any member. Arguments: user (Discord member).
-- **`/interect punch [user]`** — Share a playful punch reaction. Permission: Any member. Arguments: user (Discord member).
-- **`/interect wasted [user]`** — Share a playful wasted reaction. Permission: Any member. Arguments: user (Discord member).
-- **`/interect insult [user]`** — Share a playful insult reaction. Permission: Any member. Arguments: user (Discord member).
-- **`/interect dance [user]`** — Share a playful dance reaction. Permission: Any member. Arguments: user (Discord member).
-- **`/interect stare [user]`** — Share a playful stare reaction. Permission: Any member. Arguments: user (Discord member).
-- **`/social fun social <action> <user>`** — Send a friendly action. Permission: Any member. Arguments: action (Choose action; choices hug, pat, high-five, wave, cheer, poke, dance, cuddle); user (Discord member).
-- **`/social fun rep <user>`** — Give an appreciation point. Permission: Any member. Arguments: user (Discord member).
-- **`/social fun profile [user]`** — View community reputation. Permission: Any member. Arguments: user (Discord member).
-- **`/social bonds preferences <allow>`** — Set your social consent. Permission: Any member. Arguments: allow (Allow requests and friendly actions).
-- **`/social bonds request <user>`** — Request a community bond. Permission: Any member. Arguments: user (Discord member).
-- **`/social bonds accept <id>`** — Accept a request. Permission: Any member. Arguments: id (Request ID).
-- **`/social bonds decline <id>`** — Decline a request. Permission: Any member. Arguments: id (Request ID).
-- **`/social bonds status`** — View your bond. Permission: Any member.
-- **`/social bonds end`** — End your bond. Permission: Any member.
-- **`/social view`** — View your active community bond. Permission: Any member.
-- **`/social stats`** — View your active community bond and preference. Permission: Any member.
-- **`/social letter <user> <message>`** — Send a friendly note to an opted-in member. Permission: Any member. Arguments: user (Discord member); message (Letter text).
-- **`/social propose <user>`** — Request a mutual community bond. Permission: Any member. Arguments: user (Discord member).
+| Command | Description | Options |
+|---|---|---|
+| `/interect kiss` | Send a playful kiss reaction. | `user` |
+| `/interect hug` | Give a friend a virtual hug. | `user` |
+| `/interect pat` | Share a playful pat reaction | `user` |
+| `/interect cuddle` | Share a playful cuddle reaction | `user` |
+| `/interect handholding` | Share a playful handholding reaction | `user` |
+| `/interect highfive` | Share a playful highfive reaction | `user` |
+| `/interect slap` | Send a playful fictional slap reaction. | `user` |
+| `/interect punch` | Send a playful fictional punch reaction. | `user` |
+| `/interect bite` | Share a playful bite reaction | `user` |
+| `/interect poke` | Share a playful poke reaction | `user` |
+| `/interect tickle` | Share a playful tickle reaction | `user` |
+| `/interect bang` | Share a fictional action reaction. | `user` |
+| `/interect blush` | Show a blushing reaction. | `user` |
+| `/interect cry` | Share a dramatic crying reaction. | `user` |
+| `/interect smile` | Share a playful smile reaction | `user` |
+| `/interect smug` | Share a playful smug reaction | `user` |
+| `/interect pout` | Share a playful pout reaction | `user` |
+| `/interect stare` | Give a friend a dramatic stare. | `user` |
+| `/interect dance` | Bust out a virtual dance. | `user` |
+| `/interect dab` | Share a playful dab reaction | `user` |
+| `/interect baka` | Call a friend a baka, playfully. | `user` |
+| `/interect greet` | Say hello with a reaction. | `user` |
+| `/interect wasted` | Share a dramatic wasted reaction. | `user` |
+| `/interect insult` | Share a lighthearted insult reaction. | `user` |
+| `/interect wink` | Share a playful wink reaction | `user` |
+| `/social view` | See your friends and best friend privately. |  |
+| `/social profile` | View your private social profile |  |
+| `/social letter` | Send a private letter to a friend. | `user*`, `message*` |
+| `/social bff` | Choose a consenting best friend | `user*` |
+| `/social frnd list` | List friends |  |
+| `/social frnd add` | Add a consenting friend | `user*` |
+| `/bond purpose` | Propose or respond to a private mutual bond request | `user`, `action`, `id` |
+| `/bond view` | View your bond |  |
+| `/bond stats` | View bond duration |  |
+| `/bond break` | End your bond |  |
+| `/bond hug` | Send a private hug to your partner |  |
+| `/bond letter` | Send your partner a private letter | `message*` |
 
 ## Invites
 
-- **`/invite count [user]`** — View member invite statistics. Permission: Any member. Arguments: user (Discord member).
-- **`/invite view`** — List active invites and inviter information. Permission: ManageGuild.
-- **`/invite leaderboard`** — Rank members by valid retained referrals. Permission: Any member.
-- **`/invite vanity`** — View the server vanity invite usage. Permission: ManageGuild.
-- **`/invite oauth2`** — View recent bot authorization audit events. Permission: ViewAuditLog.
-
-Examples: `/riddle`, `/hangman`, `/arcade game:snake`, `/server manage tempban user:@Member minutes:30 reason:Repeated abuse`, `/fun content kind:dadjoke`, `/pets view`.
-
-## Command names moved in version 8.0
-
-Discord permits 100 slash-command roots per application. Where a root has nested commands, Discord requires a subcommand. Examples: /ban add, /lock channel, /warn add, /timeout add, /timeout mute, /timeout unmute, /timeout untimeout, /meme random, /coinflip play, /colour show. Less common entertainment actions use /fun (including wanted, mixname, rate, ship, kill, complaint, praise, quote, lovecalc and pickteam). Bank actions use /bank; old custom commands use /trigger custom, temporary roles use /role temporary and server tag refresh uses /info server-tag. Companion commands use /pets. No fishing or hunting entry point remains. Historical configurations continue to be retained.
-
-## Discord context menus
-
-- **NEXUS User Profile** (user menu): private account summary; any member when enabled.
-- **NEXUS Save Bookmark** (message menu): private bookmark of accessible message; requires View Channel and Read Message History.
-Both use the configurable server command cooldown and context-menu module controls.
+| Command | Description | Options |
+|---|---|---|
+| `/invite view` | Browse active server invites and their creators. |  |
+| `/invite lb` | Rank members by total invites | `page`, `period` |
+| `/invite vanity` | Check usage of the server's vanity invite. |  |
+| `/invite oauth2` | View recent bot authorization audit events. |  |

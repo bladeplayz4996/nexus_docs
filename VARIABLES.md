@@ -1,117 +1,331 @@
-# Template variables
+# Message variables
 
-Every variable is replaced as literal text, with no code execution. Unknown and unavailable context resolves to empty text. The default renderer disables unsolicited pings; an explicit `{user.mention}` in visible template text allows only that context user. Embed URL fields require a valid HTTP(S) URL after substitution. The builder inserts supported names, but not all variables are populated in every event. Presence has a separate, two-variable owner-only renderer.
+Use curly-brace tokens in supported Nexus message editors. Values depend on the event and template context; unavailable tokens may be empty. Role pings for social feeds require selected roles and the ping.roles token.
 
-| Variable | Description / availability |
-|---|---|
-| `{user}` | Display username |
-| `{user.display_name}` | Global display name |
-| `{user.created_at}` | Account creation ISO datetime |
-| `{server.icon}` | Guild icon URL |
-| `{server.member_count}` | Guild member count |
-| `{server.member_count.ordinal}` | Guild member count with English ordinal suffix (1st, 2nd, 3rd, 11th) |
-| `{server.member_count_ordinal}` | Alias of server.member_count.ordinal |
-| `{user_count}` | Sum of guild member counts (not distinct users) |
-| `{server_count}` | Connected guild count |
-| `{case_id}` | Case number if explicitly supplied |
-| `{balance}` | Balance if explicitly supplied by a caller |
-| `{date}` | UTC date |
-| `{time}` | UTC time |
-| `{user.mention}` | Explicit user mention; permits only the current user to be notified. Classic embeds also get a visible message-content mention. |
-| `{user.username}` | Discord username |
-| `{user.tag}` | Context-specific user tag; populated only if handler supplies it |
-| `{user.id}` | Discord user snowflake |
-| `{user.avatar}` | Discord avatar URL |
-| `{user.nick}` | Context-specific user nick; populated only if handler supplies it |
-| `{user1}` | Context-specific user1; populated only if handler supplies it |
-| `{user2}` | Context-specific user2; populated only if handler supplies it |
-| `{percent}` | Context-specific percent; populated only if handler supplies it |
-| `{server.name}` | Guild name |
-| `{server.id}` | Guild ID |
-| `{server.memberCount}` | Context-specific server memberCount; populated only if handler supplies it |
-| `{member.count}` | Context-specific member count; populated only if handler supplies it |
-| `{server.onlineCount}` | Context-specific server onlineCount; populated only if handler supplies it |
-| `{server.boosts}` | Context-specific server boosts; populated only if handler supplies it |
-| `{server.tag}` | Context-specific server tag; populated only if handler supplies it |
-| `{channel.mention}` | Context-specific channel mention; populated only if handler supplies it |
-| `{channel.name}` | Context-specific channel name; populated only if handler supplies it |
-| `{vc.name}` | Context-specific vc name; populated only if handler supplies it |
-| `{role.name}` | Context-specific role name; populated only if handler supplies it |
-| `{role.mention}` | Context-specific role mention; populated only if handler supplies it |
-| `{role.duration}` | Context-specific role duration; populated only if handler supplies it |
-| `{faction.name}` | Context-specific faction name; populated only if handler supplies it |
-| `{color.role}` | Context-specific color role; populated only if handler supplies it |
-| `{bot.name}` | Context-specific bot name; populated only if handler supplies it |
-| `{bot.ping}` | Context-specific bot ping; populated only if handler supplies it |
-| `{prefix}` | Context-specific prefix; populated only if handler supplies it |
-| `{command.name}` | Context-specific command name; populated only if handler supplies it |
-| `{args}` | Context-specific args; populated only if handler supplies it |
-| `{trigger}` | Context-specific trigger; populated only if handler supplies it |
-| `{keyword}` | Context-specific keyword; populated only if handler supplies it |
-| `{response}` | Context-specific response; populated only if handler supplies it |
-| `{tag.name}` | Context-specific tag name; populated only if handler supplies it |
-| `{thread.name}` | Context-specific thread name; populated only if handler supplies it |
-| `{embed.title}` | Context-specific embed title; populated only if handler supplies it |
-| `{message.content}` | Context-specific message content; populated only if handler supplies it |
-| `{before.content}` | Context-specific before content; populated only if handler supplies it |
-| `{after.content}` | Context-specific after content; populated only if handler supplies it |
-| `{author.tag}` | Context-specific author tag; populated only if handler supplies it |
-| `{message.link}` | Context-specific message link; populated only if handler supplies it |
-| `{count}` | Context-specific count; populated only if handler supplies it |
-| `{case.id}` | Context-specific case id; populated only if handler supplies it |
-| `{moderator.mention}` | Context-specific moderator mention; populated only if handler supplies it |
-| `{moderator.tag}` | Context-specific moderator tag; populated only if handler supplies it |
-| `{target.mention}` | Context-specific target mention; populated only if handler supplies it |
-| `{reason}` | Context-specific reason; populated only if handler supplies it |
-| `{duration}` | Context-specific duration; populated only if handler supplies it |
-| `{warns.count}` | Context-specific warns count; populated only if handler supplies it |
-| `{violation.type}` | Context-specific violation type; populated only if handler supplies it |
-| `{honeypot.channel}` | Context-specific honeypot channel; populated only if handler supplies it |
-| `{slowmode.delay}` | Context-specific slowmode delay; populated only if handler supplies it |
-| `{wallet}` | Context-specific wallet; populated only if handler supplies it |
-| `{bank}` | Context-specific bank; populated only if handler supplies it |
-| `{currency}` | Context-specific currency; populated only if handler supplies it |
-| `{amount}` | Context-specific amount; populated only if handler supplies it |
-| `{fine}` | Context-specific fine; populated only if handler supplies it |
-| `{cooldown}` | Context-specific cooldown; populated only if handler supplies it |
-| `{level}` | Level when event supplies it |
-| `{xp}` | XP when event supplies it |
-| `{rank}` | Context-specific rank; populated only if handler supplies it |
-| `{points}` | Context-specific points; populated only if handler supplies it |
-| `{stars}` | Context-specific stars; populated only if handler supplies it |
-| `{item.name}` | Context-specific item name; populated only if handler supplies it |
-| `{item.price}` | Context-specific item price; populated only if handler supplies it |
-| `{stock}` | Context-specific stock; populated only if handler supplies it |
-| `{ticket.id}` | Context-specific ticket id; populated only if handler supplies it |
-| `{ticket.number}` | Context-specific ticket number; populated only if handler supplies it |
-| `{ticket.opener}` | Context-specific ticket opener; populated only if handler supplies it |
-| `{prize}` | Context-specific prize; populated only if handler supplies it |
-| `{winners}` | Context-specific winners; populated only if handler supplies it |
-| `{ends_at}` | Context-specific ends_at; populated only if handler supplies it |
-| `{form.answer}` | Context-specific form answer; populated only if handler supplies it |
-| `{event.title}` | Context-specific event title; populated only if handler supplies it |
-| `{event.description}` | Context-specific event description; populated only if handler supplies it |
-| `{event.time}` | Context-specific event time; populated only if handler supplies it |
-| `{event.type}` | Context-specific event type; populated only if handler supplies it |
-| `{event.reference}` | Context-specific event reference; populated only if handler supplies it |
-| `{event.channel}` | Context-specific event channel; populated only if handler supplies it |
-| `{event.details}` | Context-specific event details; populated only if handler supplies it |
-| `{actor.id}` | Context-specific actor id; populated only if handler supplies it |
-| `{actor.name}` | Context-specific actor name; populated only if handler supplies it |
-| `{actor.mention}` | Context-specific actor mention; populated only if handler supplies it |
-| `{actor.avatar}` | Context-specific actor avatar; populated only if handler supplies it |
-| `{target.id}` | Context-specific target id; populated only if handler supplies it |
-| `{target.name}` | Context-specific target name; populated only if handler supplies it |
-| `{target.avatar}` | Context-specific target avatar; populated only if handler supplies it |
-| `{birthday.user}` | Context-specific birthday user; populated only if handler supplies it |
-| `{game.winner}` | Context-specific game winner; populated only if handler supplies it |
-| `{stat.value}` | Context-specific stat value; populated only if handler supplies it |
-| `{platform}` | Context-specific platform; populated only if handler supplies it |
-| `{creator.name}` | Context-specific creator name; populated only if handler supplies it |
-| `{title}` | Context-specific title; populated only if handler supplies it |
-| `{url}` | Context-specific url; populated only if handler supplies it |
-| `{artist.name}` | Context-specific artist name; populated only if handler supplies it |
+## Standard variables
 
-Example: Welcome {user.username} to {server.name}! Progress: {level} ({xp} XP).
+- `{actor.avatar}`
+- `{actor.id}`
+- `{actor.mention}`
+- `{actor.name}`
+- `{after.content}`
+- `{age}`
+- `{amount}`
+- `{announcement.image}`
+- `{args}`
+- `{artist.name}`
+- `{artist.url}`
+- `{author.tag}`
+- `{balance}`
+- `{bank}`
+- `{before.content}`
+- `{birthday.user}`
+- `{bot.avatar}`
+- `{bot.name}`
+- `{bot.ping}`
+- `{case.id}`
+- `{case_id}`
+- `{channel.id}`
+- `{channel.mention}`
+- `{channel.name}`
+- `{channel.title}`
+- `{channel.url}`
+- `{color.role}`
+- `{command.name}`
+- `{cooldown}`
+- `{count}`
+- `{creator.name}`
+- `{currency}`
+- `{date}`
+- `{duration}`
+- `{embed.title}`
+- `{ends_at}`
+- `{ends_relative}`
+- `{event.channel}`
+- `{event.description}`
+- `{event.details}`
+- `{event.reference}`
+- `{event.time}`
+- `{event.title}`
+- `{event.type}`
+- `{faction.name}`
+- `{fine}`
+- `{form.answer}`
+- `{game.winner}`
+- `{honeypot.channel}`
+- `{honeypot.count}`
+- `{host}`
+- `{item.name}`
+- `{item.price}`
+- `{keyword}`
+- `{level}`
+- `{member.count}`
+- `{message.content}`
+- `{message.image}`
+- `{message.link}`
+- `{moderator.mention}`
+- `{moderator.tag}`
+- `{number}`
+- `{panel.name}`
+- `{percent}`
+- `{ping.roles}`
+- `{platform}`
+- `{points}`
+- `{post.author}`
+- `{post.image}`
+- `{post.score}`
+- `{post.text}`
+- `{post.title}`
+- `{post.url}`
+- `{prefix}`
+- `{prize}`
+- `{rank}`
+- `{reason}`
+- `{release.date}`
+- `{release.image}`
+- `{release.title}`
+- `{release.url}`
+- `{response}`
+- `{response.author}`
+- `{response.content}`
+- `{response.description}`
+- `{response.fields}`
+- `{response.footer}`
+- `{response.image}`
+- `{response.text}`
+- `{response.thumbnail}`
+- `{response.title}`
+- `{role.duration}`
+- `{role.mention}`
+- `{role.name}`
+- `{server.boosts}`
+- `{server.icon}`
+- `{server.id}`
+- `{server.memberCount}`
+- `{server.member_count}`
+- `{server.member_count.ordinal}`
+- `{server.member_count_ordinal}`
+- `{server.name}`
+- `{server.onlineCount}`
+- `{server.tag}`
+- `{server_count}`
+- `{slowmode.delay}`
+- `{star.count}`
+- `{star.emoji}`
+- `{stars}`
+- `{stat.value}`
+- `{stock}`
+- `{stream.game.name}`
+- `{stream.language}`
+- `{stream.thumbnail}`
+- `{stream.title}`
+- `{stream.url}`
+- `{stream.viewers}`
+- `{subreddit.name}`
+- `{subreddit.url}`
+- `{tag.name}`
+- `{target.avatar}`
+- `{target.id}`
+- `{target.mention}`
+- `{target.name}`
+- `{thread.name}`
+- `{ticket.closer}`
+- `{ticket.closer_id}`
+- `{ticket.id}`
+- `{ticket.number}`
+- `{ticket.opener}`
+- `{ticket.reason}`
+- `{time}`
+- `{title}`
+- `{trigger}`
+- `{url}`
+- `{user}`
+- `{user.avatar}`
+- `{user.created_at}`
+- `{user.display_name}`
+- `{user.id}`
+- `{user.mention}`
+- `{user.nick}`
+- `{user.tag}`
+- `{user.username}`
+- `{user1}`
+- `{user2}`
+- `{user_count}`
+- `{vc.name}`
+- `{video.category}`
+- `{video.scheduled}`
+- `{video.thumbnail}`
+- `{video.title}`
+- `{video.url}`
+- `{violation.type}`
+- `{wallet}`
+- `{warns.count}`
+- `{winners}`
+- `{xp}`
 
-Example: `Welcome {user.mention}! You are our {server.member_count.ordinal} member.` Mass mentions and raw IDs are never enabled automatically.
+## Social feed variables
+
+- `{platform}`
+- `{creator.name}`
+- `{title}`
+- `{url}`
+- `{artist.name}`
+- `{artist.url}`
+- `{release.title}`
+- `{release.url}`
+- `{release.date}`
+- `{release.image}`
+- `{ping.roles}`
+- `{channel.title}`
+- `{channel.url}`
+- `{video.title}`
+- `{video.url}`
+- `{video.thumbnail}`
+- `{video.category}`
+- `{video.scheduled}`
+- `{stream.title}`
+- `{stream.url}`
+- `{stream.thumbnail}`
+- `{stream.game.name}`
+- `{stream.viewers}`
+- `{stream.language}`
+- `{subreddit.name}`
+- `{subreddit.url}`
+- `{post.title}`
+- `{post.url}`
+- `{post.text}`
+- `{post.score}`
+- `{post.author}`
+- `{post.image}`
+
+## Owner-only extended variables
+
+- `{actor}`
+- `{actor.avatar}`
+- `{actor.display_name}`
+- `{actor.id}`
+- `{actor.mention}`
+- `{actor.username}`
+- `{argument.text}`
+- `{bot.avatar}`
+- `{bot.id}`
+- `{bot.mention}`
+- `{bot.name}`
+- `{bot.prefix}`
+- `{bot.version}`
+- `{case.id}`
+- `{case.reason}`
+- `{channel}`
+- `{channel.category}`
+- `{channel.created_at}`
+- `{channel.id}`
+- `{channel.mention}`
+- `{channel.name}`
+- `{channel.nsfw}`
+- `{channel.slowmode}`
+- `{channel.topic}`
+- `{channel.type}`
+- `{command.arguments}`
+- `{command.category}`
+- `{command.description}`
+- `{command.error}`
+- `{command.executor}`
+- `{command.id}`
+- `{command.name}`
+- `{command.prefix}`
+- `{command.response_time}`
+- `{command.result}`
+- `{command.target}`
+- `{event.changes}`
+- `{event.name}`
+- `{event.type}`
+- `{executor}`
+- `{executor.avatar}`
+- `{executor.id}`
+- `{executor.mention}`
+- `{executor.username}`
+- `{guild.banner}`
+- `{guild.boost_count}`
+- `{guild.boost_level}`
+- `{guild.bot_count}`
+- `{guild.channel_count}`
+- `{guild.created_at}`
+- `{guild.description}`
+- `{guild.human_count}`
+- `{guild.icon}`
+- `{guild.id}`
+- `{guild.member_count}`
+- `{guild.name}`
+- `{guild.owner}`
+- `{guild.owner.id}`
+- `{guild.owner.mention}`
+- `{guild.role_count}`
+- `{inviter.id}`
+- `{inviter.name}`
+- `{links.commands}`
+- `{links.dashboard}`
+- `{links.support}`
+- `{message.after}`
+- `{message.attachment_count}`
+- `{message.attachments}`
+- `{message.author}`
+- `{message.author.avatar}`
+- `{message.author.id}`
+- `{message.author.mention}`
+- `{message.before}`
+- `{message.channel}`
+- `{message.content}`
+- `{message.created_at}`
+- `{message.deleted_at}`
+- `{message.deleted_count}`
+- `{message.edited_at}`
+- `{message.id}`
+- `{message.jump_url}`
+- `{moderation.action}`
+- `{moderation.duration}`
+- `{moderation.reason}`
+- `{moderation.warning_count}`
+- `{moderator}`
+- `{moderator.avatar}`
+- `{moderator.id}`
+- `{moderator.mention}`
+- `{moderator.username}`
+- `{role}`
+- `{role.added}`
+- `{role.after.name}`
+- `{role.before.name}`
+- `{role.color}`
+- `{role.created_at}`
+- `{role.id}`
+- `{role.member_count}`
+- `{role.mention}`
+- `{role.name}`
+- `{role.permissions}`
+- `{role.position}`
+- `{role.removed}`
+- `{target}`
+- `{target.avatar}`
+- `{target.display_name}`
+- `{target.id}`
+- `{target.mention}`
+- `{target.username}`
+- `{timestamp}`
+- `{timestamp.relative}`
+- `{timestamp.unix}`
+- `{user.account_age}`
+- `{user.avatar}`
+- `{user.banner}`
+- `{user.created_at}`
+- `{user.display_name}`
+- `{user.highest_role}`
+- `{user.id}`
+- `{user.is_bot}`
+- `{user.joined_at}`
+- `{user.mention}`
+- `{user.nickname}`
+- `{user.permissions}`
+- `{user.role_count}`
+- `{user.roles}`
+- `{user.username}`
+- `{workflow.choice}`
+- `{workflow.name}`
